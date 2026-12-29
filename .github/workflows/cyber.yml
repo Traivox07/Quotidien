@@ -1,0 +1,71 @@
+name: Actus CERT-FR
+on:
+  schedule:
+    - cron: '17 5,16 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: cyber
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Lire les pages officielles du CERT-FR
+        shell: python
+        run: |
+          import json, re, urllib.request
+          from html.parser import HTMLParser
+
+          MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
+                  'août', 'septembre', 'octobre', 'novembre', 'décembre']
+          REF = re.compile(r'/(?:avis|alerte)/(CERTFR-(\d{4})-(?:AVI|ALE)-(\d+))/?$')
+          DATE = re.compile(r'(\d{1,2})(?:er)?\s+(' + '|'.join(MOIS) + r')\s+(\d{4})', re.I)
+
+          class Liste(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.items, self.ref, self.lien = {}, None, False
+              def handle_starttag(self, tag, attrs):
+                  m = REF.search(dict(attrs).get('href') or '') if tag == 'a' else None
+                  if m:
+                      self.ref, self.lien = m, True
+                      self.items.setdefault(m[1], {'ordre': (int(m[2]), int(m[3])), 'title': '', 'date': ''})
+              def handle_endtag(self, tag):
+                  if tag == 'a':
+                      self.lien = False
+              def handle_data(self, texte):
+                  if not self.ref:
+                      return
+                  item, texte = self.items[self.ref[1]], ' '.join(texte.split())
+                  d = DATE.search(texte)
+                  if d and not self.lien:
+                      item['date'] = item['date'] or '%s-%02d-%02d' % (d[3], MOIS.index(d[2].lower()) + 1, int(d[1]))
+                  elif self.lien and texte and not texte.startswith('CERTFR-') and len(texte) > len(item['title']):
+                      item['title'] = texte
+
+          def lire(genre, nombre):
+              req = urllib.request.Request('https://cert.cyber.gouv.fr/%s/' % genre,
+                                           headers={'User-Agent': 'Mozilla/5.0 (Quotidien)'})
+              page = Liste()
+              page.feed(urllib.request.urlopen(req, timeout=30).read().decode('utf-8'))
+              bons = sorted((i for i in page.items.values() if i['title'] and i['date']),
+                            key=lambda i: i['ordre'], reverse=True)[:nombre]
+              if len(bons) < nombre:
+                  raise SystemExit('Page %s illisible, cyber.json reste inchangé' % genre)
+              return [{'title': i['title'][:500], 'type': genre, 'date': i['date']} for i in bons]
+
+          # L'alerte passe devant : elle est rare et plus grave qu'un avis.
+          items = lire('alerte', 1) + lire('avis', 2)
+          with open('cyber.json', 'w', encoding='utf-8') as f:
+              json.dump({'items': items}, f, ensure_ascii=False, indent=2)
+          print(items)
+      - name: Enregistrer si ça a changé
+        run: |
+          git add cyber.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Mise à jour des actus CERT-FR'
+          git push
