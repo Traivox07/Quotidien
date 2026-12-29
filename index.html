@@ -258,6 +258,133 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
   .result { min-height: 48px }
 }
 
+/* Les boutons sont grands, les deux repères restent dans la marge existante. */
+#pager { position: fixed; bottom: 0; left: 50%; width: 96px; height: 46px; margin-left: -48px; z-index: 1 }
+#pager button { width: 48px; height: 46px; border-radius: 12px; align-items: flex-end; padding-bottom: 8px }
+#pager span { display: block; width: 9px; height: 9px; background: #707994; border-radius: 50% }
+#first span { margin-left: 22px }
+#second span { margin-right: 22px }
+#pager button[aria-pressed="true"] span { background: #d3c7ff }
+#brief { height: 100%; padding: 1.8vh 3% 38px; display: flex; flex-direction: column }
+#briefTop { flex: none; min-height: 8vh }
+.brief-time, .holiday { min-width: 0 }
+#briefClock { font-size: 46px; letter-spacing: -.038em; font-weight: 600; font-variant-numeric: tabular-nums }
+#briefDate { font-size: 22px; color: #d6dcf3; margin-left: 19px }
+.holiday .i { color: #c4b8ff; margin-right: 13px; width: 30px; height: 30px }
+.secondary-text, #report { font-size: 16px; color: #b6c1de; font-weight: 400 }
+#holidayName { font-size: 21px; font-weight: 600; margin-top: 1px }
+#countdown { font-size: 20px; color: #dacfff; background: #2e2c50; padding: 8px 14px; border-radius: 15px; margin-left: 18px; font-weight: 600 }
+.forecast-row, .daily-row { display: flex; min-height: 0; margin-top: 1.9vh }
+.forecast-row { flex: 1.23 1 0px }
+#brief .card { padding: 2.2vh 24px }
+#brief .card h2 { font-size: 22px; line-height: 1.33; flex-shrink: 0 }
+#brief .card h2 .i { width: 25px; height: 25px; margin-right: 11px }
+#outlook { flex: 1 1 0px; background: linear-gradient(110deg,#1d2841,#1b2036); border-color: #303a56 }
+#outlook h2 .i { color: #99cfff }
+#report { margin-left: 12px; color: #c7d4ee; text-align: right }
+#report.old, #newsStatus.old { color: #ffc595 }
+.slots { flex: 1 1 0px; display: flex; align-items: center; margin: 0 -12px }
+.slot { flex: 1 1 0px; text-align: center }
+.slot + .slot { border-left: 1px solid #38445f }
+.at { font-size: 19px; color: #c8d5f3; font-weight: 500 }
+.temp { font-size: 42px; letter-spacing: -.042em; font-weight: 600; margin: 3px 0 }
+.rain { font-size: 19px; color: #a4d5ff; font-weight: 500 }
+.rain .i { width: 18px; height: 18px; margin-right: 4px; fill: #a4d5ff; stroke-width: 0 }
+.solar { border-top: 1px solid #36415a; padding-top: 1.8vh; color: #c9d2ec; font-size: 19px }
+.solar .i { color: #ffd698; margin-right: 10px }
+.solar span + span .i { color: #ffa58e }
+.solar b { margin-left: 10px; font-weight: 600; color: #faf8ff; font-variant-numeric: tabular-nums }
+#brief #morning {
+  position: relative; margin-left: 1.9vh; width: 34%; flex: none; overflow: hidden;
+  background: linear-gradient(132deg,#242846,#443867); border-color: #484568; padding-top: 2.35vh;
+}
+#horizon { position: absolute; width: 100%; height: 68%; bottom: -1px; left: 0 }
+.suntall { display: none }
+#morning h2, #seven, #nightLow { position: relative }
+#seven { font-size: 65px; font-weight: 600; line-height: 1; letter-spacing: -.04em; margin: 1.3vh 0 .8vh -2px }
+#nightLow { color: #f9eafd; font-weight: 500; font-size: 19px; text-shadow: 0 1px 5px #312448 }
+.ice { position: absolute; bottom: 13px; left: 5%; width: 90%; padding: 9px 3px; border-radius: 13px; background: #d5eeff; color: #162e4b; font-size: 19px; font-weight: 600 }
+.ice .i { width: 23px; height: 23px; margin-right: 7px }
+#brief #cert { flex: .89 1 0px; margin-top: 1.9vh; padding-bottom: 1.1vh }
+#cert h2 .i { color: #9de7d6 }
+#cert .between { margin-bottom: .5vh }
+#noNews { margin: auto; font-size: 20px; color: #c9d2ee; text-align: center }
+.notice { width: 100%; text-align: left; flex: 1 1 0px; line-height: 1.15; font-size: 20px }
+.notice + .notice { border-top: 1px solid #2e374f }
+.kind { flex: none; text-align: center; background: #203d40; color: #a7efdc; font-size: 16px; font-weight: 600; width: 70px; padding: 5px 0; border-radius: 10px; margin-right: 16px }
+.kind.alert-kind { background: #49303e; color: #ffbfad }
+.headline { flex: 1 1 0px }
+.published { color: #b9c3e1; font-variant-numeric: tabular-nums; margin-left: 13px; font-size: 17px }
+.notice .i { width: 18px; height: 18px; color: #a9b5d4; margin-left: 9px }
+#articleDate { margin: 17px 0 12px; color: #c0cbea; font-size: 19px }
+#articleTitle { font-size: 24px; overflow-wrap: break-word; line-height: 1.3 }
+.daily-row { flex: .75 1 0px }
+.daily-row .card { flex: 1 1 0px }
+#reflex { background: linear-gradient(120deg,#25243e,#302852); border-color: #403b63 }
+#reflex h2 .i { color: #cbb8ff }
+#vocabulary { margin-left: 1.9vh; background: linear-gradient(120deg,#1f263d,#25273e); border-color: #353b58 }
+#vocabulary h2 .i { color: #ffbf9d }
+#topic, #language { color: #cec3f4; font-size: 17px; font-weight: 500; border-left: 1px solid #66628b; margin-left: 14px; padding-left: 14px; letter-spacing: 0 }
+#language { color: #ffceb3; border-color: #615266 }
+#tip { font-size: 22px; letter-spacing: -.017em; line-height: 1.23; margin: auto 0 }
+#term { margin: auto 0 2px; min-width: 0; flex-wrap: wrap }
+#word { font-size: 31px; letter-spacing: -.02em; font-weight: 600; margin-right: 16px }
+#translation { font-size: 21px; color: #e2e8ff }
+#phonetic { color: #c1cbea; font-size: 18px; margin-bottom: auto }
+@media (orientation: portrait) {
+  #brief { padding: 2.25vh 3.6% 40px }
+  #pager button { padding-bottom: 9px }
+  #briefTop { min-height: 7.3vh }
+  #briefClock { font-size: 40px }
+  #briefDate { max-width: 249px; font-size: 19px; margin-left: 14px }
+  .suntall { display: block }
+  .sunwide { display: none }
+  #holidayName { font-size: 20px }
+  #countdown { margin-left: 12px; padding: 8px 10px }
+  .forecast-row { flex: 1.12 1 0px }
+  #brief .card { padding: 2.2vh 20px }
+  #brief .card h2 { font-size: 21px }
+  #brief #morning { width: 34%; margin-left: 1.65vh }
+  #seven { font-size: 64px }
+  #nightLow { font-size: 18px }
+  .ice { font-size: 17px }
+  .ice .i { width: 20px; margin-right: 5px }
+  #outlook .outlook-title { display: block }
+  #report { text-align: left; display: block; margin: 7px 0 0 0; font-size: 17px }
+  .temp { font-size: 36px }
+  .solar { font-size: 17px }
+  .solar .i { width: 22px; margin-right: 6px }
+  .solar b { margin-left: 7px }
+  #brief #cert { flex: 1 1 0px }
+  .headline { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: break-word }
+  .daily-row { flex: .84 1 0px }
+  #term { display: block }
+  #translation { margin-top: 3px; display: block; font-size: 23px }
+  #word { font-size: 34px }
+  #phonetic { margin-top: 7px }
+  #tip { font-size: 23px; line-height: 1.32 }
+  #topic, #language { margin-left: 10px; padding-left: 10px }
+}
+@media (orientation: landscape) and (max-height: 718px) {
+  #pager button { padding-bottom: 4px }
+  #brief { padding-top: 1.4vh; padding-bottom: 29px }
+  #briefTop { min-height: 50px }
+  #briefClock { font-size: 39px }
+  #brief .card { padding: 1.65vh 22px }
+  #brief #cert, .forecast-row, .daily-row { margin-top: 1.6vh }
+  #brief #cert { flex: .96 1 0px; padding-bottom: .8vh }
+  #cert .between { margin-bottom: .2vh }
+  #brief .card h2 { font-size: 20px }
+  #brief #morning { padding-top: 1.7vh }
+  #seven { font-size: 53px }
+  .temp { font-size: 36px; margin: 1px 0 }
+  .at, .rain, .solar { font-size: 18px }
+  .solar { padding-top: 1.2vh }
+  #tip { font-size: 20px }
+  #word { font-size: 28px }
+  #translation { font-size: 20px }
+}
+
 </style>
 </head>
 <body>
@@ -443,7 +570,80 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
     </section>
   </div>
 </main>
+
+<main id="brief" hidden aria-label="Prévisions et découvertes">
+  <div id="briefTop" class="between">
+    <div class="row brief-time"><span id="briefClock"></span><span id="briefDate"></span></div>
+    <div class="row holiday"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg><div><div class="secondary-text" id="holidayDate"></div><div id="holidayName"></div></div><span id="countdown"></span></div>
+  </div>
+  <div class="forecast-row">
+    <section class="card" id="outlook">
+      <div class="between outlook-title">
+        <h2 class="row"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 17l6-7 5 4 9-10m-6 0h6v6M3 21h18"/></svg>Prochaines 12 h</h2>
+        <span id="report" class="trim"></span>
+      </div>
+      <div class="slots" aria-label="Heure, température et risque de pluie"><div class="slot"><div class="at" id="at0">– h</div><div class="temp" id="temp0">–°</div><div class="rain center"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-13Z"/></svg><span id="rain0">– %</span></div></div>
+<div class="slot"><div class="at" id="at1">– h</div><div class="temp" id="temp1">–°</div><div class="rain center"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-13Z"/></svg><span id="rain1">– %</span></div></div>
+<div class="slot"><div class="at" id="at2">– h</div><div class="temp" id="temp2">–°</div><div class="rain center"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-13Z"/></svg><span id="rain2">– %</span></div></div>
+<div class="slot"><div class="at" id="at3">– h</div><div class="temp" id="temp3">–°</div><div class="rain center"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-13Z"/></svg><span id="rain3">– %</span></div></div></div>
+      <div class="solar between">
+        <span class="row"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 18h20M6 22h12M6 18a6 6 0 0 1 12 0M12 8V2M9 5l3-3 3 3M3 9l2 2m14 0 2-2"/></svg>Lever <b id="rise">–</b></span>
+        <span class="row"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 18h20M6 22h12M6 18a6 6 0 0 1 12 0M12 2v6m-3-3 3 3 3-3M3 9l2 2m14 0 2-2"/></svg>Coucher <b id="set">–</b></span>
+      </div>
+    </section>
+    <section class="card" id="morning">
+      <svg id="horizon" viewBox="0 0 360 170" preserveAspectRatio="none" aria-hidden="true">
+ <defs>
+   <linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#343359" stop-opacity="0"/><stop offset=".35" stop-color="#a37094" stop-opacity=".85"/><stop offset=".66" stop-color="#ffa684"/><stop offset="1" stop-color="#fece9e"/></linearGradient>
+   <radialGradient id="sunlight"><stop stop-color="#ffdeb4"/><stop offset="1" stop-color="#ffc493" stop-opacity="0"/></radialGradient>
+ </defs>
+ <path d="M0 0H360V170H0Z" fill="url(#dawn)"/>
+ <ellipse cx="267" cy="105" rx="98" ry="78" fill="url(#sunlight)"/>
+ <ellipse class="sunwide" cx="267" cy="89" rx="23" ry="21" fill="#fff1cb"/>
+ <ellipse class="suntall" cx="267" cy="89" rx="28" ry="16.5" fill="#fff1cb"/>
+ <path d="M125 86l50-6 59 3-63 2zM282 68l24-5 54-3v6zM33 95l50-7 49 4zM279 98l49-7 32 4v3z" fill="#ffdbbf" opacity=".58"/>
+ <path d="M0 73l51 10 16-6 25 14 24-4 30 10 32-19 31 16 11-2 29 15 37-6 24-15 17 3 33-16v97H0Z" fill="#8d688c"/>
+ <path d="M0 71l23 18 28-5 55 27 36-9 28 16 18-3 55 9 30-14 41-9 46-23v92H0Z" fill="#504e7c"/>
+ <path d="M0 84l25 9 26 17 25 4 49 14 34 1 15 4 35-8 43-6 26-9 35-6 47-22v88H0Z" fill="#343861"/>
+ <path d="M0 117l46-3 29 11 35 1 43 12 63 8 33-10 48-7 29-19 34-4v64H0Z" fill="#242a4a"/>
+ <path d="M0 117l50 18 31 4 30 13 44 2 27 8 69-11 38 1 42-19 29-4v41H0Z" fill="#151d36"/>
+ <g fill="#151d36"><path transform="translate(10 137) scale(0.37)" d="M0-57l-7 22 4-2-8 15 5-2-10 21L0-6l16 3-10-21 5 2-8-15 4 2z"/><path transform="translate(25 137) scale(0.865)" d="M0-57l-7 22 4-2-8 15 5-2-10 21L0-6l16 3-10-21 5 2-8-15 4 2z"/><path transform="translate(34 137) scale(0.7749999999999999)" d="M0-57l-7 22 4-2-8 15 5-2-10 21L0-6l16 3-10-21 5 2-8-15 4 2z"/><path transform="translate(60 157) scale(0.685)" d="M0-57l-7 22 4-2-8 15 5-2-10 21L0-6l16 3-10-21 5 2-8-15 4 2z"/><path transform="translate(74 157) scale(0.595)" d="M0-57l-7 22 4-2-8 15 5-2-10 21L0-6l16 3-10-21 5 2-8-15 4 2z"/><path transform="translate(89 157) scale(0.505)" d="M0-57l-7 22 4-2-8 15 5-2-10 21L0-6l16 3-10-21 5 2-8-15 4 2z"/><path transform="translate(116 157) scale(0.415)" d="M0-57l-7 22 4-2-8 15 5-2-10 21L0-6l16 3-10-21 5 2-8-15 4 2z"/><path transform="translate(132 157) scale(0.91)" d="M0-57l-7 22 4-2-8 15 5-2-10 21L0-6l16 3-10-21 5 2-8-15 4 2z"/><path transform="translate(258 157) scale(0.82)" d="M0-57l-7 22 4-2-8 15 5-2-10 21L0-6l16 3-10-21 5 2-8-15 4 2z"/><path transform="translate(283 157) scale(0.73)" d="M0-57l-7 22 4-2-8 15 5-2-10 21L0-6l16 3-10-21 5 2-8-15 4 2z"/><path transform="translate(303 157) scale(0.64)" d="M0-57l-7 22 4-2-8 15 5-2-10 21L0-6l16 3-10-21 5 2-8-15 4 2z"/><path transform="translate(310 157) scale(0.55)" d="M0-57l-7 22 4-2-8 15 5-2-10 21L0-6l16 3-10-21 5 2-8-15 4 2z"/><path transform="translate(322 143) scale(0.45999999999999996)" d="M0-57l-7 22 4-2-8 15 5-2-10 21L0-6l16 3-10-21 5 2-8-15 4 2z"/><path transform="translate(339 143) scale(0.37)" d="M0-57l-7 22 4-2-8 15 5-2-10 21L0-6l16 3-10-21 5 2-8-15 4 2z"/><path transform="translate(351 143) scale(0.865)" d="M0-57l-7 22 4-2-8 15 5-2-10 21L0-6l16 3-10-21 5 2-8-15 4 2z"/></g>
+</svg>
+      <h2 id="morningTitle">Demain à 7 h</h2>
+      <div id="seven">–°</div>
+      <div id="nightLow">Minimum de la nuit</div>
+      <div class="ice center" id="ice" hidden><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l3-1-1-3m12 12-1-3 3-1M4 14l3 1-1 3M18 6l-1 3 3 1"/></svg>Pare-brise à gratter</div>
+    </section>
+  </div>
+  <section class="card" id="cert">
+    <div class="between"><h2 class="row"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2L3.5 5v6c0 5 3.5 9 8.5 11 5-2 8.5-6 8.5-11V5zM8 12l3 3 5-6"/></svg>CERT-FR</h2><span id="newsStatus" class="secondary-text"></span></div>
+    <p id="noNews" role="status">Recherche des dernières publications…</p>
+    <button hidden class="notice row" type="button" id="notice0"><span class="kind" id="kind0"></span><span class="headline trim" id="headline0"></span><span class="published" id="published0"></span><svg class="i" aria-hidden="true" viewBox="0 0 24 24" xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="#i-right"/></svg></button>
+<button hidden class="notice row" type="button" id="notice1"><span class="kind" id="kind1"></span><span class="headline trim" id="headline1"></span><span class="published" id="published1"></span><svg class="i" aria-hidden="true" viewBox="0 0 24 24" xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="#i-right"/></svg></button>
+<button hidden class="notice row" type="button" id="notice2"><span class="kind" id="kind2"></span><span class="headline trim" id="headline2"></span><span class="published" id="published2"></span><svg class="i" aria-hidden="true" viewBox="0 0 24 24" xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="#i-right"/></svg></button>
+  </section>
+  <div class="daily-row">
+    <section id="reflex" class="card">
+      <h2 class="row"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="#i-bulb"/></svg>Réflexe du jour<span id="topic"></span></h2>
+      <p id="tip"></p>
+    </section>
+    <section id="vocabulary" class="card">
+      <h2 class="row"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h12M8 2v3M5 8q2 5 8 8m-2-11q-1 8-9 12m10 4 5-12 5 12m-8-4h6"/></svg>Mot du jour<span id="language"></span></h2>
+      <div id="term" class="row"><strong id="word"></strong><span id="translation"></span></div>
+      <p id="phonetic"></p>
+    </section>
+  </div>
+</main>
+<nav class="center" id="pager" aria-label="Changer de page">
+  <button id="first" class="center" type="button" aria-label="Page 1, Quotidien" aria-pressed="true"><span></span></button>
+  <button id="second" class="center" type="button" aria-label="Page 2, prévisions et découvertes" aria-pressed="false"><span></span></button>
+</nav>
 <div id="veil" hidden>
+  <section class="sheet" id="article" role="dialog" aria-modal="true" aria-labelledby="articleKind" hidden>
+    <div class="between"><h2 id="articleKind">CERT-FR</h2><button type="button" class="x center close" aria-label="Fermer"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="#i-x"/></svg></button></div>
+    <p id="articleDate"></p>
+    <p id="articleTitle"></p>
+  </section>
   <section class="sheet" id="prefs" role="dialog" aria-modal="true" aria-labelledby="prefsTitle" hidden>
     <div class="between"><h2 id="prefsTitle">Réglages</h2><button type="button" class="x center close" aria-label="Fermer"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="#i-x"/></svg></button></div>
     <div class="field">
@@ -538,7 +738,9 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
   var panels = document.querySelectorAll('.sheet');
   var active = '', opener = null, editing = 0, draft = null;
   var today = null, card = null, timer = null;
-  var request = null, lookup = null, refreshTimer = null, failed = false;
+  var request = null, lookup = null, failed = false;
+  var HOUR = 3600000, dueWeather = 0, dueNews = 0;
+  var pageTwo = false, returnAt = 0;
 
   function el(id) { return document.getElementById(id); }
   function put(id, value) { el(id).textContent = value; }
@@ -603,6 +805,401 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
     } catch (e) { show('storageWarn', true); }
   }
 
+  // Trois thèmes en rotation, indépendants du rythme des révisions.
+  var topics = ['Cyber', 'PC', 'Vie pratique'];
+  var tips = [
+    'Active la double authentification sur ta messagerie principale.',
+    'Sous Windows, Win + V ouvre l’historique du presse-papiers.',
+    'Photographie le contenu du frigo avant de faire les courses.',
+    'Utilise un mot de passe différent pour chaque compte.',
+    'Ctrl + Maj + T rouvre le dernier onglet fermé du navigateur.',
+    'Range les objets à emporter près de tes clés la veille.',
+    'Pour joindre ta banque, utilise son application ou son site habituel.',
+    'Win + L verrouille ta session avant que tu quittes ton bureau.',
+    'Note les dimensions d’un meuble avant de partir en magasin.',
+    'Conserve une copie de tes fichiers importants hors connexion.',
+    'Sous Windows, Win + E ouvre directement l’Explorateur.',
+    'Écris la date d’ouverture sur les pots que tu utilises rarement.',
+    'Vérifie les appareils connectés à tes comptes et retire les anciens.',
+    'Ctrl + L sélectionne toute l’adresse dans le navigateur.',
+    'Garde une liste des références de tes ampoules et de tes piles.',
+    'En cas de doute sur un message, appelle son auteur par un autre canal.',
+    'Win + Maj + S permet de capturer une partie de l’écran.',
+    'Note le numéro de ta place quand tu te gares dans un parking.',
+    'Installe les logiciels depuis le site de leur éditeur.',
+    'Ctrl + F retrouve un mot dans une page ou un document.',
+    'Place les produits à finir en premier à l’avant du frigo.',
+    'Relis les droits demandés par les extensions de ton navigateur.',
+    'Ctrl + Maj + Échap ouvre le Gestionnaire des tâches de Windows.',
+    'Photographie les branchements avant de déplacer ton bureau.',
+    'Ne valide jamais une demande de connexion que tu n’as pas lancée.',
+    'Sous Windows, F2 renomme le fichier sélectionné.',
+    'Garde un sac pliable dans ton sac de tous les jours.',
+    'Active les mises à jour automatiques de tes applications.',
+    'Dans le navigateur, Ctrl + 0 rétablit le zoom par défaut.',
+    'Étiquette les deux extrémités de tes câbles.',
+    'Vérifie qui a encore accès à tes dossiers partagés.',
+    'Dans un texte, Ctrl + flèche déplace le curseur d’un mot.',
+    'Écris ta première tâche de demain avant de quitter ton bureau.',
+    'Garde tes codes de secours dans un endroit sûr et séparé du téléphone.',
+    'Alt + Tab permet de passer rapidement à une autre fenêtre.',
+    'Mets une étiquette avec le contenu et la date sur chaque boîte au congélateur.',
+    'Teste la restauration d’un fichier depuis ta dernière sauvegarde.',
+    'Win + point ouvre le panneau des symboles et des émojis.',
+    'Note une dépense récurrente dès que tu souscris un abonnement.',
+    'Avant de flasher un QR code, vérifie qu’il n’a pas été recouvert.',
+    'Sur PC, Ctrl + J affiche les téléchargements du navigateur.',
+    'Prépare une petite trousse avec les câbles que tu emportes souvent.',
+    'Désactive les macros des documents reçus par e-mail si tu as un doute.',
+    'Win + D affiche le bureau. Répète le raccourci pour revenir.',
+    'Garde une photo de la référence des pièces que tu dois remplacer.',
+    'Sur un PC partagé, ferme ta session après utilisation.',
+    'Dans un dossier Windows, Ctrl + Maj + N crée un nouveau dossier.',
+    'Choisis une place fixe pour ton portefeuille et tes clés.',
+    'Coupe les accès au micro et à la caméra des applis qui n’en ont pas besoin.',
+    'Utilise des dates au format AAAA-MM-JJ pour classer tes fichiers.',
+    'Prévois un rappel avant la fin de chaque période d’essai gratuite.',
+    'Utilise un gestionnaire de mots de passe pour générer des accès uniques.',
+    'Sous Windows, Win + flèche gauche place la fenêtre à gauche.',
+    'Photographie tes tickets de caisse pour retrouver les garanties.',
+    'Vérifie le nom de domaine avant de saisir un mot de passe.',
+    'Ctrl + clic sur un lien l’ouvre dans un nouvel onglet sur PC.',
+    'Regroupe les petites courses par quartier avant de partir.',
+    'Retire les applications que tu n’utilises plus sur ton téléphone.',
+    'Dans le navigateur, Ctrl + H affiche les pages déjà visitées.',
+    'Laisse un stylo et un carnet à l’endroit où tu passes tes appels.'
+  ];
+
+  // Lecture approchée pour un francophone. La syllabe accentuée est en capitales.
+  // Une paire russe / anglais pour deux jours consécutifs, soit 60 mots.
+  var words = [
+    ['Спасибо', 'spa-SI-ba', 'merci'],
+    ['Receipt', 'ri-SIT', 'ticket de caisse'],
+    ['Привет', 'pri-VIÈT', 'salut'],
+    ['Shortcut', 'CHORT-keut', 'raccourci'],
+    ['Вода', 'va-DA', 'eau'],
+    ['Borrow', 'BO-ro', 'emprunter'],
+    ['Выход', 'VEU-khat', 'sortie'],
+    ['Deadline', 'DÈD-laïne', 'date limite'],
+    ['Помощь', 'PO-mach', 'aide'],
+    ['Plug', 'PLEUG', 'fiche électrique'],
+    ['Сегодня', 'si-VOD-nia', 'aujourd’hui'],
+    ['Nearby', 'nir-BAÏ', 'à proximité'],
+    ['Завтра', 'ZAF-tra', 'demain'],
+    ['Charger', 'TCHAR-djeur', 'chargeur'],
+    ['Время', 'VRIÉ-mia', 'temps'],
+    ['Queue', 'KIOU', 'file d’attente'],
+    ['Город', 'GO-rat', 'ville'],
+    ['Backup', 'BAK-eup', 'sauvegarde'],
+    ['Билет', 'bi-LIÈT', 'billet'],
+    ['Station', 'STÉÏ-cheun', 'gare'],
+    ['Цена', 'tsi-NA', 'prix'],
+    ['Spare', 'SPÈR', 'de rechange'],
+    ['Хлеб', 'KHLIÈP', 'pain'],
+    ['Wallet', 'WO-lèt', 'portefeuille'],
+    ['Дождь', 'DOCHT', 'pluie'],
+    ['Forecast', 'FOR-kast', 'prévision'],
+    ['Ключ', 'KLIOUTCH', 'clé'],
+    ['Folder', 'FÔL-deur', 'dossier'],
+    ['Дорога', 'da-RO-ga', 'route'],
+    ['Crosswalk', 'KROSS-wok', 'passage piéton'],
+    ['Работа', 'ra-BO-ta', 'travail'],
+    ['Schedule', 'SKÈ-djoul', 'emploi du temps'],
+    ['Утро', 'OU-tra', 'matin'],
+    ['Reminder', 'ri-MAÏN-deur', 'rappel'],
+    ['Вечер', 'VIÉ-tchir', 'soir'],
+    ['Quiet', 'KWAÏ-eut', 'silencieux'],
+    ['Магазин', 'ma-ga-ZINE', 'magasin'],
+    ['Refund', 'RI-feund', 'remboursement'],
+    ['Окно', 'ak-NO', 'fenêtre'],
+    ['Screen', 'SKRINE', 'écran'],
+    ['Телефон', 'ti-li-FONE', 'téléphone'],
+    ['Signal', 'SIG-neul', 'signal'],
+    ['Книга', 'KNI-ga', 'livre'],
+    ['Bookmark', 'BOUK-mark', 'marque-page'],
+    ['Почта', 'POTCH-ta', 'poste'],
+    ['Parcel', 'PAR-seul', 'colis'],
+    ['Направо', 'na-PRA-va', 'à droite'],
+    ['Straight', 'STRÉÏT', 'tout droit'],
+    ['Налево', 'na-LIÉ-va', 'à gauche'],
+    ['Corner', 'KOR-neur', 'coin de rue'],
+    ['Холодно', 'KHO-lad-na', 'il fait froid'],
+    ['Warm', 'WORM', 'chaud'],
+    ['Деньги', 'DIÈNE-gui', 'argent'],
+    ['Change', 'TCHÉÏNDJ', 'monnaie'],
+    ['Открыто', 'at-KREU-ta', 'ouvert'],
+    ['Closed', 'KLÔZD', 'fermé'],
+    ['Здесь', 'ZDIÈSS', 'ici'],
+    ['Abroad', 'eu-BROD', 'à l’étranger'],
+    ['Хорошо', 'kha-ra-CHO', 'bien'],
+    ['Ready', 'RÈ-di', 'prêt']
+  ];
+
+  // Calcul grégorien de la date de Pâques. Le résultat est un jour civil.
+  function easter(y) {
+    var div = Math.floor, a = y % 19, b = div(y / 100), c = y % 100;
+    var d = div(b / 4), e = b % 4, f = div((b + 8) / 25);
+    var g = div((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+    var k = (32 + 2 * e + 2 * div(c / 4) - h - c % 4) % 7;
+    var t = h + k - 7 * div((a + 11 * h + 22 * k) / 451) + 114;
+    return Date.UTC(y, div(t / 31) - 1, t % 31 + 1) / DAY;
+  }
+  function nextHoliday(n) {
+    var year = new Date(n * DAY).getUTCFullYear(), p = easter(year);
+    function day(m, d) { return Date.UTC(year, m - 1, d) / DAY; }
+    var list = [
+      [day(1,1), 'Jour de l’an'], [p + 1, 'Lundi de Pâques'], [day(5,1), 'Fête du Travail'],
+      [day(5,8), 'Victoire de 1945'], [p + 39, 'Ascension'], [p + 50, 'Lundi de Pentecôte'],
+      [day(7,14), 'Fête nationale'], [day(8,15), 'Assomption'], [day(11,1), 'Toussaint'],
+      [day(11,11), 'Armistice de 1918'], [day(12,25), 'Noël'], [day(13,1), 'Jour de l’an']
+    ];
+    list.sort(function (a, b) { return a[0] - b[0]; });
+    for (var i = 0; i < list.length; i++) {
+      if (list[i][0] >= n) { return list[i]; }
+    }
+  }
+  function dailyInfo(now) {
+    var t = mod(today, tips.length), i = mod(today, words.length), word = words[i];
+    var holiday = nextHoliday(today), date = new Date(holiday[0] * DAY);
+    put('briefDate', days[now.getDay()] + ' ' + now.getDate() + ' ' + months[now.getMonth()]);
+    put('holidayName', holiday[1]);
+    put('holidayDate', 'Jour férié · ' + (date.getUTCDate() === 1 ? '1er' : date.getUTCDate()) + ' ' + months[date.getUTCMonth()]);
+    put('countdown', 'J-' + (holiday[0] - today));
+    put('topic', topics[t % 3]);
+    put('tip', tips[t]);
+    put('language', i % 2 ? 'Anglais' : 'Russe');
+    el('word').setAttribute('lang', i % 2 ? 'en' : 'ru');
+    put('word', word[0]);
+    put('translation', word[2]);
+    put('phonetic', 'Se prononce « ' + word[1] + ' »');
+  }
+
+  // Les heures météo sont celles de la ville, même si l'iPad est ailleurs.
+  // Les instants UTC permettent de franchir une nuit de changement d'heure.
+  function cityTime(zone, offset) {
+    var fmt = null;
+    try {
+      if (zone && window.Intl && Intl.DateTimeFormat.prototype.formatToParts) {
+        fmt = new Intl.DateTimeFormat('en-GB', {
+          timeZone:zone, year:'numeric', month:'2-digit', day:'2-digit',
+          hour:'2-digit', minute:'2-digit', hour12:false
+        });
+      }
+    } catch (e) { fmt = null; }
+    return function (seconds) {
+      var z = new Date(seconds * 1000), a, vals = {}, j;
+      if (fmt) {
+        a = fmt.formatToParts(z);
+        for (j = 0; j < a.length; j++) { vals[a[j].type] = +a[j].value; }
+        return [Date.UTC(vals.year, vals.month - 1, vals.day) / DAY, vals.hour % 24, vals.minute];
+      }
+      z.setTime((seconds + offset) * 1000);
+      return [Math.floor(z.getTime() / DAY), z.getUTCHours(), z.getUTCMinutes()];
+    };
+  }
+  function unpack(data) {
+    var h = data.hourly, d = data.daily;
+    if (!h || !Array.isArray(h.time) || !Array.isArray(h.temperature_2m) ||
+        !Array.isArray(h.precipitation_probability) || !Array.isArray(d.sunrise) ||
+        !Array.isArray(d.sunset) || !finite(data.utc_offset_seconds) ||
+        h.time.length < 36 || h.time.length > 96) { return null; }
+    var loc = cityTime(data.timezone, data.utc_offset_seconds);
+    var firstDay = Math.floor((h.time[0] + data.utc_offset_seconds) / 86400);
+    var batch = {hours:[], dates:[], zone:data.timezone, offset:data.utc_offset_seconds};
+    var i, local, stamp, rain, temp;
+    function solarTime(value) {
+      if (!finite(value)) { return '–'; }
+      var parts = loc(value);
+      return two(parts[1]) + ':' + two(parts[2]);
+    }
+    for (i = 0; i < h.time.length; i++) {
+      stamp = h.time[i];
+      if (!finite(stamp) || (i && stamp !== h.time[i - 1] + 3600)) { return null; }
+      local = loc(stamp);
+      temp = h.temperature_2m[i];
+      rain = h.precipitation_probability[i];
+      // Instant (secondes), jour civil, heure, °C, risque en %.
+      batch.hours.push([stamp, local[0], local[1], finite(temp) ? temp : null,
+        finite(rain) && rain >= 0 && rain <= 100 ? Math.round(rain) : null]);
+    }
+    for (i = 0; i < d.sunrise.length && i < 3; i++) {
+      batch.dates.push([firstDay + i, solarTime(d.sunrise[i]), solarTime(d.sunset[i]),
+        d.temperature_2m_min[i], d.temperature_2m_max[i]]);
+    }
+    return batch;
+  }
+  function usableForecast(w) {
+    var f = w && w.forecast;
+    return f && Array.isArray(f.hours) && f.hours.length >= 36 &&
+      f.hours.every(function (r) { return Array.isArray(r) && finite(r[0]) && finite(r[1]) && finite(r[2]); }) &&
+      Array.isArray(f.dates) && f.dates.every(function (r) { return Array.isArray(r) && finite(r[0]); });
+  }
+  function slotAt(f, now) {
+    var n = -1;
+    if (f) {
+      while (n + 1 < f.hours.length && f.hours[n + 1][0] <= now / 1000) { n++; }
+    }
+    return n;
+  }
+  function dateRow(f, day) {
+    if (f) {
+      for (var i = 0; i < f.dates.length; i++) {
+        if (f.dates[i][0] === day) { return f.dates[i]; }
+      }
+    }
+    return null;
+  }
+  function stampText(ms) {
+    var time = new Date(ms);
+    return (serial(time) === today ? '' : two(time.getDate()) + '/' + two(time.getMonth() + 1) + ' ') + hm(time);
+  }
+  function degrees(t) { return finite(t) ? Math.round(t) + '°' : '–°'; }
+  function forecastView() {
+    var w = cached(), f = usableForecast(w) ? w.forecast : null;
+    var now = Date.now(), base = slotAt(f, now);
+    var old = failed || navigator.onLine === false || (w && now - w.time >= HALF_HOUR + 60000);
+    var placeDay = base < 0 ? null : f.hours[base][1];
+    if (base >= 0 && now / 1000 >= f.hours[base][0] + 3600) { base = -1; placeDay = null; }
+    var date = dateRow(f, placeDay);
+    var msg = w && f ? (old ? 'Cache · ' : '') + stampText(w.time) : (request ? 'Actualisation…' : 'Indisponible');
+    el('report').className = old ? 'trim old' : 'trim';
+    var name = state.city.name;
+    put('report', (name.length > 18 ? name.slice(0, 17) + '…' : name) + ' · ' + msg);
+    var i, row, r, min = null, seven = null;
+    for (i = 0; i < 4; i++) {
+      row = base < 0 ? null : f.hours[base + (i + 1) * 3];
+      put('at' + i, row ? two(row[2]) + ' h' : '– h');
+      put('temp' + i, row ? degrees(row[3]) : '–°');
+      put('rain' + i, row && finite(row[4]) ? row[4] + ' %' : '– %');
+    }
+    put('rise', date ? date[1] : '–');
+    put('set', date ? date[2] : '–');
+    // Avant 8 h, c'est le matin en cours qui compte pour le pare-brise.
+    var target = placeDay !== null && f.hours[base][2] < 8 ? placeDay : placeDay + 1;
+    put('morningTitle', target === placeDay ? 'Ce matin à 7 h' : 'Demain à 7 h');
+    if (f && placeDay !== null) {
+      for (i = 0; i < f.hours.length; i++) {
+        r = f.hours[i];
+        if (r[1] === target && r[2] === 7) { seven = r[3]; }
+        if (((r[1] === target - 1 && r[2] >= 20) || (r[1] === target && r[2] <= 7)) &&
+            finite(r[3]) && (min === null || r[3] < min)) { min = r[3]; }
+      }
+    }
+    put('seven', degrees(seven));
+    put('nightLow', 'Min. cette nuit  ' + (finite(min) ? String(Math.round(min * 10) / 10).replace('.', ',') + '°' : '–°'));
+    show('ice', finite(min) && min <= 0);
+  }
+
+  // cyber.json est public et sa structure est vérifiée avant tout enregistrement.
+  var newsRequest = null, newsFailed = false;
+  function validNews(x) {
+    return x && Array.isArray(x.items) && x.items.length === 3 && x.items.every(function (n) {
+      return n && typeof n.title === 'string' && n.title.trim().length && n.title.length <= 512 &&
+        (n.type === 'avis' || n.type === 'alerte') && typeof n.date === 'string' && parseDay(n.date) !== null;
+    });
+  }
+  if (!validNews(state.cyber) || !finite(state.cyber.checked)) { state.cyber = null; }
+  function renderNews() {
+    var news = state.cyber, old = newsFailed || navigator.onLine === false;
+    var msg = news ? (old ? 'En cache · ' : 'Vérifié à ') + stampText(news.checked) : '';
+    put('newsStatus', msg);
+    el('newsStatus').className = old ? 'secondary-text old' : 'secondary-text';
+    show('noNews', !news);
+    if (!news) {
+      put('noNews', newsRequest ? 'Recherche des dernières publications…' :
+        (old ? 'Avis indisponibles. Nouvelle tentative à la prochaine actualisation.' : 'En attente des publications.'));
+    }
+    for (var i = 0; i < 3; i++) {
+      show('notice' + i, !!news);
+      if (news) {
+        var item = news.items[i];
+        var alert = item.type === 'alerte';
+        put('kind' + i, alert ? 'Alerte' : 'Avis');
+        el('kind' + i).className = alert ? 'kind alert-kind' : 'kind';
+        el('headline' + i).textContent = item.title;
+        put('published' + i, item.date.split('-').reverse().join('/'));
+      }
+    }
+  }
+  function readNews() {
+    if (newsRequest) { return; }
+    dueNews = Date.now() + HOUR;
+    if (navigator.onLine === false) { newsFailed = true; renderNews(); return; }
+    newsRequest = getJSON('https://raw.githubusercontent.com/Traivox07/Quotidien/main/cyber.json?h=' + Math.floor(Date.now() / HOUR), function (d) {
+      newsRequest = null;
+      newsFailed = !validNews(d) || !!(state.cyber && d.items[0].date < state.cyber.items[0].date);
+      if (!newsFailed) {
+        state.cyber = {checked:Date.now(), items:d.items};
+        save();
+      }
+      renderNews();
+    });
+    renderNews();
+  }
+  function bindNotice(index) {
+    on('notice' + index, function () {
+      if (!state.cyber || !pageTwo) { return; }
+      var n = state.cyber.items[index];
+      put('articleKind', (n.type === 'alerte' ? 'Alerte' : 'Avis') + ' du CERT-FR');
+      put('articleDate', n.date.split('-').reverse().join('/'));
+      el('articleTitle').textContent = n.title;
+      el('articleTitle').style.fontSize = n.title.length > 270 ? '17px' : '24px';
+      openPanel('article');
+    });
+  }
+  bindNotice(0); bindNotice(1); bindNotice(2);
+
+  // Un seul réveil pour l'horloge, le retour automatique et les deux échéances réseau.
+  function arrange() {
+    clearTimeout(timer);
+    var now = Date.now();
+    var next = 60000 - mod(now, 60000) + 30;
+    if (pageTwo) { next = Math.min(next, returnAt - now); }
+    if (!request) { next = Math.min(next, dueWeather - now); }
+    if (!newsRequest) { next = Math.min(next, dueNews - now); }
+    timer = setTimeout(tick, Math.max(1, next));
+  }
+  function switchPage(second) {
+    if (active && active !== 'article') { return; }
+    if (active === 'article') { closePanel(); }
+    pageTwo = second;
+    returnAt = second ? Date.now() + 120000 : 0;
+    show('screen', !second);
+    show('brief', second);
+    flag('first','pressed',!second);
+    flag('second','pressed',second);
+    if (second) { forecastView(); renderNews(); }
+    arrange();
+  }
+  on('first', function () { switchPage(false); });
+  on('second', function () { switchPage(true); });
+  var touch = null;
+  function beginTouch(e) {
+    var finger = e.touches[0];
+    touch = !active && e.touches.length === 1 ? {x:finger.clientX, y:finger.clientY, id:finger.identifier} : null;
+  }
+  function endTouch(e) {
+    var start = touch, finger = e.changedTouches[0];
+    touch = null;
+    if (active || !start || !finger || start.id !== finger.identifier || e.touches.length) { return; }
+    var travel = finger.clientX - start.x;
+    if (Math.abs(travel) < 55 || Math.abs(travel) < Math.abs(finger.clientY - start.y) * 1.6) { return; }
+    if (e.cancelable) { e.preventDefault(); }
+    if ((travel < 0) !== pageTwo) { switchPage(travel < 0); }
+  }
+  function swipes(node) {
+    node.addEventListener('touchstart', beginTouch, false);
+    node.addEventListener('touchcancel', function () { touch = null; }, false);
+    node.addEventListener('touchend', endTouch, false);
+  }
+  swipes(screen); swipes(el('brief')); swipes(el('pager'));
+  document.addEventListener('keydown', function (e) {
+    if (!active && !e.altKey && !e.metaKey && !e.ctrlKey && (e.keyCode === 37 || e.keyCode === 39)) {
+      switchPage(e.keyCode === 39);
+    }
+  });
+
+
   function paintDay() {
     var job = isJob(today);
     var away = state.end !== null && state.end >= today;
@@ -629,8 +1226,9 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
     var now = new Date();
     var n = serial(now);
     put('clock', hm(now));
+    put('briefClock', hm(now));
+    if (pageTwo && Date.now() >= returnAt) { switchPage(false); }
     if (n !== today) {
-      var initial = today === null;
       today = n;
       if (state.taskDay !== n) {
         state.tasks = emptyTasks();
@@ -649,11 +1247,15 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
       }
       put('date', days[now.getDay()] + ' ' + now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear());
       paintDay();
+      dailyInfo(now);
+      paintWeather();
+      renderNews();
       save();
-      if (!initial) { refresh(); }
     }
-    clearTimeout(timer);
-    timer = setTimeout(tick, 60000 - now.getSeconds() * 1000 - now.getMilliseconds() + 30);
+    if (Date.now() >= dueWeather) { refresh(); }
+    if (Date.now() >= dueNews) { readNews(); }
+    if (pageTwo) { forecastView(); }
+    arrange();
   }
 
   function paintTasks() {
@@ -739,7 +1341,7 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
       xhr.open('GET', url, true);
       xhr.timeout = 12000;
       xhr.send();
-    } catch (e) { setTimeout(function () { finish(null); }, 0); }
+    } catch (e) { finish(null); return null; }
     return xhr;
   }
   function same(a, b) { return a.lat === b.lat && a.lon === b.lon; }
@@ -796,8 +1398,11 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
       if (stale) { stamp = (offline ? 'Hors ligne' : 'En cache') + (otherDay ? '\n' : ' · ') + stamp; }
       put('temperature', Math.round(w.temp) + '°');
       put('condition', description(w.code, w.night));
-      put('high', Math.round(w.max) + '°');
-      put('low', Math.round(w.min) + '°');
+      var batch = usableForecast(w) ? w.forecast : null;
+      var index = slotAt(batch, Date.now());
+      var row = index < 0 ? null : dateRow(batch, batch.hours[index][1]);
+      put('high', degrees(row && finite(row[4]) ? row[4] : w.max));
+      put('low', degrees(row && finite(row[3]) ? row[3] : w.min));
       put('wind', Math.round(w.wind) + ' km/h');
       drawWeather(w.code, w.night);
     } else {
@@ -807,21 +1412,19 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
     }
     put('updated', !w && !request ? 'Réessayer' : (request && !w ? 'Actualisation…' : stamp));
     el('refresh').setAttribute('aria-label', (stamp ? 'Dernière mise à jour ' + stamp + '. ' : '') + 'Actualiser la météo');
-  }
-  function later(ms) {
-    clearTimeout(refreshTimer);
-    refreshTimer = setTimeout(refresh, ms);
+    if (pageTwo) { forecastView(); }
   }
   function refresh() {
     if (request) { return; }
-    clearTimeout(refreshTimer);
+    dueWeather = Date.now() + HALF_HOUR;
     var place = state.city;
     if (navigator.onLine === false) {
-      failed = true; paintWeather(); later(HALF_HOUR); return;
+      failed = true; paintWeather(); arrange(); return;
     }
     var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + place.lat +
       '&longitude=' + place.lon + '&current=temperature_2m,weather_code,is_day,wind_speed_10m' +
-      '&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1';
+      '&hourly=temperature_2m,precipitation_probability' +
+      '&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto&timeformat=unixtime&forecast_days=3';
     request = getJSON(url, function (data) {
       request = null;
       if (!same(place, state.city)) { return; }
@@ -832,32 +1435,40 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
         night:c.is_day === 0, wind:c.wind_speed_10m,
         max:d.temperature_2m_max[0], min:d.temperature_2m_min[0]
       };
-      failed = !validWeather(w);
+      if (validWeather(w)) { w.forecast = unpack(data); }
+      failed = !validWeather(w) || (!w.forecast && usableForecast(cached()));
       if (!failed) { state.weather = w; save(); }
       paintWeather();
-      later(HALF_HOUR);
+      arrange();
     });
     paintWeather();
+    arrange();
   }
   function resume() {
-    tick();
     var w = cached();
-    var age = w ? Date.now() - w.time : HALF_HOUR;
-    if (age >= HALF_HOUR || age < 0 || failed || (w && serial(new Date(w.time)) !== today)) {
-      refresh();
-    } else {
-      paintWeather();
-      later(HALF_HOUR - age);
-    }
+    if (!dueWeather && w && w.time <= Date.now() && usableForecast(w)) { dueWeather = w.time + HALF_HOUR; }
+    if (!dueNews && state.cyber && state.cyber.checked <= Date.now()) { dueNews = state.cyber.checked + HOUR; }
+    if (dueWeather > Date.now() + HALF_HOUR) { dueWeather = 0; }
+    if (dueNews > Date.now() + HOUR) { dueNews = 0; }
+    tick();
+    paintWeather();
+    renderNews();
   }
   on('refresh', refresh);
   window.addEventListener('offline', function () {
     failed = true;
+    newsFailed = true;
     if (request) { request.abort(); request = null; }
+    if (newsRequest) { newsRequest.abort(); newsRequest = null; }
     paintWeather();
-    later(HALF_HOUR);
+    renderNews();
+    arrange();
   });
-  window.addEventListener('online', refresh);
+  window.addEventListener('online', function () {
+    if (failed || !cached()) { dueWeather = 0; }
+    if (newsFailed || !state.cyber) { dueNews = 0; }
+    tick();
+  });
   window.addEventListener('pageshow', function (e) { if (e.persisted) { resume(); } });
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) { resume(); }
@@ -871,7 +1482,8 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
     el('veil').className = id === 'cities' || id === 'editor' ? 'entry' : '';
     show('veil', true);
     if (id !== 'editor' && id !== 'cities') { el(id).querySelector('button').focus(); }
-    screen.setAttribute('aria-hidden', 'true');
+    (pageTwo ? el('brief') : screen).setAttribute('aria-hidden', 'true');
+    show('pager', false);
   }
   function stopLookup() {
     if (lookup) { lookup.abort(); lookup = null; }
@@ -885,6 +1497,8 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
     active = '';
     draft = null;
     screen.removeAttribute('aria-hidden');
+    el('brief').removeAttribute('aria-hidden');
+    show('pager', true);
     if (document.activeElement) { document.activeElement.blur(); }
     show('veil', false);
     if (opener && opener.focus) { opener.focus(); }
