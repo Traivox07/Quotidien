@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "title": "[Màj] Multiples vulnérabilités dans les produits Papercut",
+      "type": "alerte",
+      "date": "2026-12-24"
+    },
+    {
+      "title": "Multiples vulnérabilités dans easypanel",
+      "type": "avis",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "Vulnérabilité dans HestiaCP",
+      "type": "avis",
+      "date": "2026-12-28"
+    }
+  ]
+}
