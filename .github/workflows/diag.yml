@@ -1,0 +1,10 @@
+name: diag
+on:
+  push:
+    branches: [test-cert]
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for g in alerte avis; do curl -sSL -A 'Mozilla/5.0 (Quotidien)' -w 'CODE %{http_code}\n' -o $g.html https://cert.cyber.gouv.fr/$g/; wc -c $g.html; grep -n -m1 -B12 -A25 'CERTFR-20' $g.html | cut -c1-600; done
