@@ -385,6 +385,158 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
   #translation { font-size: 20px }
 }
 
+/* Troisième page et sélecteur commun */
+#pager { width: 138px; margin-left: -69px }
+#pager button { width: 46px }
+#first span { margin-left: 26px }
+#second span { margin-right: 0 }
+#third span { margin-right: 26px }
+#fuelRow { position: relative; margin-top: 13px; font-size: 20px; font-weight: 500 }
+#fuelRow:after {
+  content: ""; pointer-events: none; position: absolute; right: 19px; top: 17px;
+  width: 9px; height: 9px; border-right: 2px solid #d5daf5; border-bottom: 2px solid #d5daf5; transform: rotate(45deg);
+}
+#fuelPick {
+  -webkit-appearance: none; height: 48px; width: 48%; padding: 0 11px; font: inherit; background: #101629;
+  border: 1px solid #414a66; border-radius: 12px; color: #fff;
+}
+#fuelPick:focus, #noteText:focus { outline: 3px solid #e6d9ff }
+#extras {
+  padding: 1.9vh 3% 35px; display: flex; flex-direction: column; height: 100%;
+  color: #f6f7ff; font-variant-numeric: tabular-nums;
+}
+.duo3 { display: flex; flex: 1 1 0px; min-height: 0 }
+.duo3 + .duo3, #pinned { margin-top: 1.7vh }
+.deck {
+  flex: 1 1 0px; min-width: 0; min-height: 0; background: #181e30; border: 1px solid #2d364e;
+  border-radius: 22px; display: flex; flex-direction: column; position: relative; padding: 1.8vh 20px;
+}
+.deck + .deck { margin-left: 1.8vh }
+.games3 { flex: 0 0 22.8vh }
+#game0 {
+  background: linear-gradient(116deg,#272550,#38336f 72%,#493675);
+  border-color: #514887; overflow: hidden; flex: 1.84 1 0px;
+}
+#game1 { background: linear-gradient(125deg,#1e2844,#242a4a); border-color: #354065 }
+.orbit { position: absolute; width: 25%; height: 68%; top: -1%; right: 0; pointer-events: none }
+.panel-top { display: flex; align-items: center; flex: none; position: relative; min-height: 27px }
+.panel-top h2, .pinheading { font-size: 21px; font-weight: 600; letter-spacing: -.019em }
+.panel-top .i, .pinheading .i { width: 23px; height: 23px; margin-right: 10px; color: #c6b8ff }
+#pressBox .i { color: #ffbc9b }
+#pumpBox .i { color: #92cdff }
+#roadBox .i { color: #94eed3 }
+.panel-top a { font-size: 16px; margin-left: 14px; padding: 0 2px; min-height: 44px }
+#launchBox .panel-top { margin-top: -8px; margin-bottom: 0 }
+.time3 { color: #b6c1df; margin-left: auto; font-size: 16px; line-height: 1.25; font-weight: 400; white-space: nowrap; letter-spacing: 0 }
+.time3.fault { color: #ffce9c; text-align: right; white-space: normal; font-size: 15px }
+#game0 .time3 { margin-left: 14px; color: #d3cff6 }
+#game0 .fault { color: #ffd2a8 }
+.game-name { position: relative; font-size: 3.65vh; letter-spacing: -.027em; line-height: 1.36; font-weight: 600; margin: auto 0 }
+#game0 .game-name { max-width: 82% }
+#game1 .game-name { font-size: 2.85vh; line-height: 1.36 }
+#game1 .panel-top h2 { font-size: 17px; color: #bfcbf5 }
+#game0 .panel-top h2 { font-size: 18px; color: #d9cfff }
+.game-message { color: #c8d1ec; font-size: 18px; line-height: 1.25 }
+.game-data { position: relative; display: flex; justify-content: space-between }
+.game-data div { min-width: 0 }
+.game-data strong { font-size: 25px; line-height: 1.1; font-weight: 600; letter-spacing: -.025em }
+.game-data small { display: block; color: #d8d6f1; font-size: 16px; margin-top: 2px }
+.game-data div:last-child strong { color: #9af4d6 }
+#game1 .game-data { display: block }
+#game1 .game-data div { display: inline-block; margin-right: 10px; white-space: nowrap }
+#game1 .game-data strong { font-size: 18px }
+#game1 .game-data small { display: inline; font-size: 15px; margin-left: 4px }
+#game1 .game-data { line-height: 1.3 }
+.info-list { padding-top: 1.55vh; padding-bottom: .85vh }
+.info-list .panel-top { margin-bottom: .6vh }
+.data3 {
+  flex: 1 1 0px; min-height: 44px; display: flex; align-items: center; width: 100%;
+  font-size: 19px; line-height: 1.2; text-align: left; letter-spacing: -.012em; border-radius: 0;
+}
+.data3 + .data3 { border-top: 1px solid #2d364d }
+.line3 { flex: 1 1 0px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.sub3, .num3 { margin-left: 11px; flex: none; font-size: 16px; color: #bec9e5 }
+.num3 { font-weight: 600; color: #c9bcff; min-width: 48px; text-align: right }
+#pressBox .line3 { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 18px; overflow-wrap: break-word }
+#pressBox .num3 { display: none }
+#pressBox .sub3 { color: #ffc9a9 }
+#roadBox .num3 { color: #a4ead8 }
+#roadBox .sub3 { margin: 0 }
+#pumpBox .sub3 { color: #b1dbff; font-weight: 600; font-size: 20px }
+#pumpBox .num3 { font-size: 16px; color: #bec9e5; font-weight: 400; min-width: 51px }
+.empty3 { text-align: center; font-size: 18px; color: #bdc9e6; line-height: 1.36; margin: auto 2% }
+#pinned {
+  flex: 0 0 11.6vh; flex-direction: row; align-items: center; text-align: left; width: 100%;
+  border-color: #473b4b; background: linear-gradient(110deg,#332939,#262336); padding-top: 5px; padding-bottom: 5px;
+}
+.pinheading { flex: none; font-size: 19px; padding-right: 19px; border-right: 1px solid #584754 }
+.pinheading .i { display: inline-block; vertical-align: middle; color: #ffd49a; margin-right: 8px }
+#pinWhen { display: block; padding: 4px 0 0 31px; font-size: 15px; color: #d8c8d0 }
+#pinText { font-size: 20px; line-height: 1.14; letter-spacing: -.015em; flex: 1 1 0px; min-width: 0; overflow-wrap: break-word; margin: 0 18px }
+#pinText.tight { font-size: 17px }
+#pinned > .i { color: #dac4cb; width: 21px; height: 21px }
+#noteText { width: 100%; max-width: 100%; height: 98px; max-height: 98px; color: white; font: inherit; padding: 9px 13px; border: 1px solid #414a66; border-radius: 13px; background: #101629; margin: 15px 0 }
+#nChars, #position3, #detailExtra { color: #ced5ef; font-size: 18px }
+#detailText { margin: 20px 0 14px; font-size: 24px; line-height: 1.28; overflow-wrap: break-word }
+#detailExtra { line-height: 1.44; overflow-wrap: break-word }
+#browse3 { margin-top: 22px }
+#browse3 button { color: #d7ceff; background: #323452; border-radius: 13px; padding: 0 14px; font-size: 18px }
+@media (orientation: portrait) {
+  #extras { padding: 2.1vh 3.6% 39px }
+  .deck { padding-left: 17px; padding-right: 17px }
+  #game0 { flex: 1.52 1 0px }
+  #game0 .game-name { font-size: 27px; max-width: 83% }
+  #game1 .game-name { font-size: 21px }
+  #game1 .panel-top h2 { display: none }
+  #game1 .time3 { margin-left: 0 }
+  .game-data strong { font-size: 21px }
+  .game-data small { font-size: 15px }
+  #game1 .game-data div { line-height: 1.3 }
+  .orbit { height: 50%; width: 25%; top: 4% }
+  .games3 { flex-basis: 21.7vh }
+  .panel-top h2 { font-size: 20px }
+  .panel-top .i { margin-right: 7px; width: 21px }
+  .panel-top a { margin-left: 8px }
+  .time3 { font-size: 15px }
+  .data3 { font-size: 19px }
+  #launchBox .data3, #pressBox .data3 { position: relative; display: block; padding-bottom: 22px }
+  #pressBox .line3, #launchBox .line3 {
+    font-size: 18px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    white-space: normal; line-height: 1.16; overflow-wrap: break-word;
+  }
+  #launchBox .sub3, #pressBox .sub3, #launchBox .num3 { position: absolute; bottom: 6px; left: 0; margin-left: 0; font-size: 16px }
+  #launchBox .num3 { left: auto; right: 0 }
+  #roadBox .line3, #pumpBox .line3 { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: break-word }
+  #pumpBox .sub3 { font-size: 18px }
+  #pumpBox .num3 { margin-left: 5px }
+  #pinned { flex-basis: 12.5vh }
+  #pinText { font-size: 19px; line-height: 1.22 }
+}
+@media (orientation: portrait) and (max-height: 952px) {
+  #launchBox .data3, #pressBox .data3 { padding-bottom: 19px }
+  #launchBox .sub3, #pressBox .sub3, #launchBox .num3 { bottom: 3px; font-size: 15px }
+  #launchBox .line3, #pressBox .line3 { font-size: 17px; line-height: 1.13 }
+}
+@media (orientation: landscape) and (max-height: 719px) {
+  #extras { padding-top: 1.35vh; padding-bottom: 27px }
+  .duo3 + .duo3, #pinned { margin-top: 1.4vh }
+  .deck { padding-left: 18px; padding-right: 18px }
+  .info-list { padding-top: 1.2vh; padding-bottom: .55vh }
+  #launchBox .panel-top { margin-top: -8px }
+  #pressBox .line3 { font-size: 17px; line-height: 1.15 }
+  .game-block { padding-top: 1.25vh; padding-bottom: 1.25vh }
+  .game-data strong { font-size: 22px }
+  .game-data small { font-size: 15px }
+  #game1 .game-data strong { font-size: 17px }
+  #pinText { font-size: 18px }
+  .data3 { font-size: 18px }
+  #noteText { height: 80px; margin: 10px 0 }
+}
+@media (max-height: 700px) {
+  #prefs { padding-top: 14px; padding-bottom: 15px }
+  #prefs .field, #prefs #endRow, #fuelRow { margin-top: 9px }
+}
+
 </style>
 </head>
 <body>
@@ -634,11 +786,102 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
     </section>
   </div>
 </main>
+<main id="extras" aria-label="Jeux et infos pratiques" hidden>
+ <div class="duo3 games3">
+  <section class="deck game-block" id="game0">
+  <svg class="orbit" aria-hidden="true" viewBox="0 0 177 122">
+ <defs>
+ <linearGradient id="planet3" x2=".6" y2="1"><stop stop-color="#ffe4bc"/><stop offset=".44" stop-color="#fbacca"/><stop offset=".8" stop-color="#b681df"/><stop offset="1" stop-color="#8667d4"/></linearGradient>
+ <clipPath id="globe3"><circle cx="87" cy="58" r="37"/></clipPath>
+ </defs>
+ <g fill="#e1d8ff"><path d="M37 9q0 10 9 10-9 0-9 10 0-10-9-10 9 0 9-10M140 68q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8"/><circle cx="132" cy="10" r="2"/><circle cx="18" cy="42" r="1.6"/><circle cx="54" cy="101" r="2"/></g>
+ <g transform="rotate(-25 87 58)">
+ <ellipse cx="87" cy="58" rx="76" ry="15" stroke="#ad98fd" stroke-width="5" fill="none"/>
+ <circle cx="87" cy="58" r="37" fill="url(#planet3)"/>
+ <g clip-path="url(#globe3)" fill="none" stroke="#ffead2" opacity=".34">
+ <path d="M40 37Q83 56 135 37M40 49Q83 68 135 49" stroke-width="6"/><path d="M40 29Q83 48 135 29M40 62Q83 81 135 62" stroke-width="2"/>
+ </g>
+ <path d="M11 58a76 15 0 0 0 152 0" stroke="#dbceff" stroke-width="5" fill="none"/>
+ </g>
+</svg>
+  <div class="panel-top"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6h10q3 0 4 5l1 6q0 4-4 2l-3-3H9l-3 3q-4 2-4-2l1-6q1-5 4-5zM6 11h4m-2-2v4m7-2h.1m2.8-2h.1"/></svg><h2>Mes jeux Roblox</h2><span class="time3" id="game0When"></span></div>
+  <div class="game-name" id="gameName0">From Fly To Galaxy</div>
+  <div class="game-data" id="gameData0" hidden>
+    <div><strong id="metric00"></strong><small>Visites</small></div><div><strong id="metric01"></strong><small>En ligne</small></div><div><strong id="metric02"></strong><small>Favoris</small></div><div><strong id="metric03"></strong><small>Likes</small></div><div><strong id="metric04"></strong><small>Depuis hier</small></div>
+  </div>
+  <div class="game-message" id="gameMsg0">Actualisation…</div>
+</section>
+  <section class="deck game-block" id="game1">
+  
+  <div class="panel-top"><h2>Roblox</h2><span class="time3" id="game1When"></span></div>
+  <div class="game-name" id="gameName1">Survive the Wrong Year</div>
+  <div class="game-data" id="gameData1" hidden>
+    <div><strong id="metric10"></strong><small>Visites</small></div><div><strong id="metric11"></strong><small>En ligne</small></div><div><strong id="metric12"></strong><small>Favoris</small></div><div><strong id="metric13"></strong><small>Likes</small></div><div><strong id="metric14"></strong><small>Depuis hier</small></div>
+  </div>
+  <div class="game-message" id="gameMsg1">Pas encore public</div>
+</section>
+ </div>
+ <div class="duo3">
+  <section class="deck info-list" id="launchBox">
+  <div class="panel-top"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M8 15h1m4 0h3"/></svg><h2 id="launchLabel">Sorties</h2>
+  <a href="https://rawg.io/" target="_blank" rel="noopener noreferrer">rawg.io ↗</a>
+  <span class="time3" id="launchWhen"></span></div>
+  <div class="empty3" id="launchEmpty">Actualisation…</div>
+  <button type="button" class="data3" id="launch0" hidden><span class="line3"></span><span class="sub3"></span><span class="num3"></span></button>
+  <button type="button" class="data3" id="launch1" hidden><span class="line3"></span><span class="sub3"></span><span class="num3"></span></button>
+  <button type="button" class="data3" id="launch2" hidden><span class="line3"></span><span class="sub3"></span><span class="num3"></span></button>
+</section>
+  <section class="deck info-list" id="pressBox">
+  <div class="panel-top"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 20q-3 0-3-3V8h4m0 9V4h16v13q0 3-3 3H5m5-12h8m-8 4h8m-8 4h5"/></svg><h2 id="pressLabel">Actus</h2>
+  
+  <span class="time3" id="pressWhen"></span></div>
+  <div class="empty3" id="pressEmpty">Actualisation…</div>
+  <button type="button" class="data3" id="press0" hidden><span class="line3"></span><span class="sub3"></span><span class="num3"></span></button>
+  <button type="button" class="data3" id="press1" hidden><span class="line3"></span><span class="sub3"></span><span class="num3"></span></button>
+  <button type="button" class="data3" id="press2" hidden><span class="line3"></span><span class="sub3"></span><span class="num3"></span></button>
+</section>
+ </div>
+ <div class="duo3">
+  <section class="deck info-list" id="pumpBox">
+  <div class="panel-top"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21h13M4 21V5q0-2 2-2h5q2 0 2 2v16m-9-11h9m0 3h2q2 0 2 2v2q0 3 2 3t2-3V9l-4-4m1 2v3h3"/></svg><h2 id="pumpLabel">Essence</h2>
+  
+  <span class="time3" id="pumpWhen"></span></div>
+  <div class="empty3" id="pumpEmpty">Actualisation…</div>
+  <button type="button" class="data3" id="pump0" hidden><span class="line3"></span><span class="sub3"></span><span class="num3"></span></button>
+  <button type="button" class="data3" id="pump1" hidden><span class="line3"></span><span class="sub3"></span><span class="num3"></span></button>
+  <button type="button" class="data3" id="pump2" hidden><span class="line3"></span><span class="sub3"></span><span class="num3"></span></button>
+</section>
+  <section class="deck info-list" id="roadBox">
+  <div class="panel-top"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 18v2m14-2v2M3 17h18v-5l-3-7H6l-3 7zM4 11h16m-14 3h1m10 0h1"/></svg><h2 id="roadLabel">Trafic · 30 km</h2>
+  
+  <span class="time3" id="roadWhen"></span></div>
+  <div class="empty3" id="roadEmpty">Actualisation…</div>
+  <button type="button" class="data3" id="road0" hidden><span class="line3"></span><span class="sub3"></span><span class="num3"></span></button>
+  <button type="button" class="data3" id="road1" hidden><span class="line3"></span><span class="sub3"></span><span class="num3"></span></button>
+  <button type="button" class="data3" id="road2" hidden><span class="line3"></span><span class="sub3"></span><span class="num3"></span></button>
+</section>
+ </div>
+ <button id="pinned" type="button" class="deck">
+   <span class="pinheading"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3l7 7-2 2-2-1-4 5v4l-9-9h4l5-4-1-2zM9 15l-6 6"/></svg><span>Note épinglée</span><span id="pinWhen" class="time3"></span></span>
+   <span id="pinText">Toucher pour écrire une note</span><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1zM14.8 5.2l4 4"/></svg>
+ </button>
+</main>
 <nav class="center" id="pager" aria-label="Changer de page">
   <button id="first" class="center" type="button" aria-label="Page 1, Quotidien" aria-pressed="true"><span></span></button>
   <button id="second" class="center" type="button" aria-label="Page 2, prévisions et découvertes" aria-pressed="false"><span></span></button>
+  <button id="third" class="center" type="button" aria-label="Page 3, jeux et infos pratiques" aria-pressed="false"><span></span></button>
 </nav>
 <div id="veil" hidden>
+  <form class="sheet" id="noteEditor" role="dialog" aria-modal="true" aria-labelledby="pinTitle" hidden>
+    <div class="between"><h2 id="pinTitle">Note épinglée</h2><button type="button" class="x center close" aria-label="Fermer"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+    <textarea id="noteText" maxlength="120" rows="3" aria-labelledby="pinTitle" placeholder="Écris ta note…"></textarea>
+    <div class="between"><span id="nChars"></span><button type="submit" class="primary">Enregistrer</button></div>
+  </form>
+  <section class="sheet" id="more3" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+    <div class="between"><h2 id="detailTitle"></h2><button type="button" class="x center close" aria-label="Fermer"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+    <p id="detailText"></p><p id="detailExtra"></p>
+    <div class="between" id="browse3"><button type="button" id="prev3">Précédent</button><span id="position3"></span><button type="button" id="next3">Suivant</button></div>
+  </section>
   <section class="sheet" id="article" role="dialog" aria-modal="true" aria-labelledby="articleKind" hidden>
     <div class="between"><h2 id="articleKind">CERT-FR</h2><button type="button" class="x center close" aria-label="Fermer"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="#i-x"/></svg></button></div>
     <p id="articleDate"></p>
@@ -656,6 +899,9 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
         <button type="button" class="choice center" id="course" aria-pressed="true">Cours</button>
         <button type="button" class="choice center" id="job" aria-pressed="false">Taf</button>
       </div>
+    </div>
+    <div id="fuelRow" class="between"><label for="fuelPick">Carburant</label>
+      <select id="fuelPick"><option value="e10">SP95-E10</option><option value="gazole">Gazole</option><option value="sp95">SP95</option><option value="sp98">SP98</option><option value="e85">E85</option><option value="gplc">GPLc</option></select>
     </div>
     <button id="mode" class="between field" type="button" role="switch" aria-checked="false">Vacances<span class="switch" aria-hidden="true"><span></span></span></button>
     <div class="between" id="endRow">
@@ -740,7 +986,7 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
   var today = null, card = null, timer = null;
   var request = null, lookup = null, failed = false;
   var HOUR = 3600000, dueWeather = 0, dueNews = 0;
-  var pageTwo = false, returnAt = 0;
+  var pageTwo = false, currentPage = 1, returnAt = 0;
 
   function el(id) { return document.getElementById(id); }
   function put(id, value) { el(id).textContent = value; }
@@ -1154,25 +1400,319 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
     clearTimeout(timer);
     var now = Date.now();
     var next = 60000 - mod(now, 60000) + 30;
-    if (pageTwo) { next = Math.min(next, returnAt - now); }
+    if (currentPage > 1) { next = Math.min(next, returnAt - now); }
     if (!request) { next = Math.min(next, dueWeather - now); }
     if (!newsRequest) { next = Math.min(next, dueNews - now); }
     timer = setTimeout(tick, Math.max(1, next));
   }
-  function switchPage(second) {
-    if (active && active !== 'article') { return; }
-    if (active === 'article') { closePanel(); }
-    pageTwo = second;
-    returnAt = second ? Date.now() + 120000 : 0;
-    show('screen', !second);
-    show('brief', second);
-    flag('first','pressed',!second);
-    flag('second','pressed',second);
-    if (second) { forecastView(); renderNews(); }
+  // Page 3. Le dépôt ne connaît ni la ville, ni la note, ni le carburant choisi.
+  var infoURL = 'https://raw.githubusercontent.com/Traivox07/Quotidien/main/infos.json';
+  var fuelURL = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records';
+  var fuels = {e10:'SP95-E10', gazole:'Gazole', sp95:'SP95', sp98:'SP98', e85:'E85', gplc:'GPLc'};
+  var infoXHR = null, fuelXHR = null, badInfo = false, badFuel = false;
+  var infoNext = 0, fuelNext = 0, localLists = {}, details3 = [], cursor3 = 0;
+  if (!Object.prototype.hasOwnProperty.call(fuels, state.fuel)) { state.fuel = 'e10'; }
+  if (typeof state.pin !== 'string') { state.pin = ''; }
+  function isText(v) { return typeof v === 'string' && v.trim().length > 0; }
+  function listOK(a, fn) { return Array.isArray(a) && a.every(fn); }
+  function sectionOK(part, check) {
+    return part && ((part.error === true && !part.data) || (finite(part.at) && check(part.data)));
+  }
+  function infoOK(doc) {
+    function headlinesOK(a) {
+      return listOK(a, function (v) { return v && isText(v.title) && finite(v.published) && parseDay(v.date) !== null; });
+    }
+    return doc && doc.version === 1 && finite(doc.checked) &&
+      listOK(doc.games, function (g) {
+        return g && isText(g.name) && sectionOK(g, function (d) {
+          return d && (d.public === false || (d.public === true && finite(d.visits) && finite(d.online) && finite(d.favorites)));
+        });
+      }) && doc.games.length === 2 &&
+      sectionOK(doc.releases, function (a) {
+        return listOK(a, function (r) { return r && isText(r.title) && parseDay(r.date) !== null; });
+      }) && sectionOK(doc.france, headlinesOK) && sectionOK(doc.tech, headlinesOK) &&
+      sectionOK(doc.roads, function (r) {
+        return r && finite(r.published) && listOK(r.events, function (e) {
+          return Array.isArray(e) && (e.length === 6 || e.length === 8) &&
+            isText(e[0]) && isText(e[1]) && e.slice(2).every(finite);
+        });
+      });
+  }
+  if (!infoOK(state.info)) { state.info = null; }
+  if (!state.pumps || !Array.isArray(state.pumps.rows) || !finite(state.pumps.at)) { state.pumps = null; }
+  function number3(n) {
+    return finite(n) ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : '—';
+  }
+  function when3(id, at, fault, busy) {
+    var msg = at ? stampText(at) : '–';
+    if (busy && !at) { msg = 'En cours…'; }
+    else if (fault) { msg = at ? (navigator.onLine === false ? 'Hors ligne · ' : 'Panne · ') + msg : 'Indisponible'; }
+    put(id, msg);
+    el(id).className = 'time3' + (fault ? ' fault' : '');
+  }
+  function unavailable(part) {
+    return badInfo || navigator.onLine === false || !part || !!part.error ||
+      (state.info && Math.abs(Date.now() - state.info.checked * 1000) > 3 * HOUR);
+  }
+  function mark(id, part) {
+    var at = part && part.at ? part.at * 1000 : 0;
+    var fault = unavailable(part);
+    if (id === 'road' && part && part.data) {
+      at = part.data.published * 1000;
+      fault = fault || Date.now() - at > 3 * HOUR;
+    }
+    when3(id + 'When', at, fault, !!infoXHR);
+  }
+  function renderGames(info) {
+    for (var i = 0; i < 2; i++) {
+      var g = info && info.games[i], d = g && g.data;
+      put('gameName' + i, g ? g.name : (i ? 'Survive the Wrong Year' : 'From Fly To Galaxy'));
+      mark('game' + i, g);
+      show('gameData' + i, !!(d && d.public));
+      show('gameMsg' + i, !(d && d.public));
+      if (!d || !d.public) {
+        put('gameMsg' + i, d || (!g && i) ? 'Pas encore public' :
+          (infoXHR ? 'Actualisation…' : 'Statistiques indisponibles'));
+        continue;
+      }
+      var gain = d.date === iso(today) && finite(d.gain) ? ((d.gain > 0 ? '+' : '') + number3(d.gain)) : '—';
+      var numbers = [number3(d.visits), number3(d.online), number3(d.favorites),
+        finite(d.likes) ? d.likes + ' %' : '—', gain];
+      for (var j = 0; j < numbers.length; j++) { put('metric' + i + j, numbers[j]); }
+    }
+  }
+
+  function showRows(id, rows, empty) {
+    localLists[id] = rows;
+    show(id + 'Empty', !rows.length);
+    put(id + 'Empty', empty);
+    for (var i = 0; i < 3; i++) {
+      var btn = el(id + i), line = rows[i];
+      btn.hidden = !line;
+      if (!line) { continue; }
+      btn.querySelector('.line3').textContent = line.title;
+      btn.querySelector('.sub3').textContent = line.sub || '';
+      btn.querySelector('.num3').textContent = line.num || '';
+    }
+  }
+  function shortDate(s) { return s.slice(8, 10) + '/' + s.slice(5, 7); }
+  function renderLaunch(part) {
+    mark('launch', part);
+    var rows = [];
+    if (part && part.data) {
+      part.data.forEach(function (item) {
+        var daysLeft = parseDay(item.date) - today;
+        if (daysLeft < 0) { return; }
+        rows.push({title:item.title, sub:shortDate(item.date), num:'J-' + daysLeft,
+          detail:'Sortie le ' + item.date.split('-').reverse().join('/') + ' · RAWG'});
+      });
+    }
+    showRows('launch', rows, !part && infoXHR ? 'Actualisation…' :
+      (part && part.data ? 'Aucune date à venir dans le dernier relevé.' : 'Sorties RAWG indisponibles.'));
+  }
+  function renderHeadlines(info) {
+    var france = info && info.france, tech = info && info.tech;
+    var a = [], b = [], stamp = 0;
+    if (info) {
+      stamp = Math.min(france.at || Infinity, tech.at || Infinity) * 1000;
+      if (!finite(stamp)) { stamp = 0; }
+    }
+    when3('pressWhen', stamp, unavailable(france) || unavailable(tech), !!infoXHR);
+    function items(part, src) {
+      return ((part && part.data) || []).map(function (item) {
+        var old = iso(today) !== item.date;
+        return {title:item.title, sub:src + (old ? ' · ' + shortDate(item.date) : ''), old:old,
+          published:item.published, detail:src + ' · ' + item.date.split('-').reverse().join('/') +
+          ' à ' + hm(new Date(item.published * 1000))};
+      });
+    }
+    a = items(france,'franceinfo'); b = items(tech,'Numerama');
+    var all = a.concat(b).sort(function (x, y) { return y.published - x.published; });
+    var fresh = all.filter(function (x) { return !x.old; });
+    var picked = fresh.slice(0, 3);
+    if (picked.length === 3 && a[0] && b[0] && !a[0].old && !b[0].old) {
+      if (picked.indexOf(a[0]) < 0) { picked[2] = a[0]; }
+      if (picked.indexOf(b[0]) < 0) { picked[2] = b[0]; }
+    }
+    if (!fresh.length && all.length) {
+      picked = all.slice(0, 3);
+      if (!unavailable(france) && !unavailable(tech)) { put('pressWhen','Derniers titres · ' + stampText(stamp)); }
+      el('pressWhen').className = 'time3 fault';
+    }
+    if (info && (!!france.error !== !!tech.error) && !badInfo) {
+      put('pressWhen', (france.error ? 'France' : 'Tech') + ' en panne · ' + (stamp ? hm(new Date(stamp)) : '–'));
+    }
+    showRows('press', picked, infoXHR ? 'Actualisation…' : 'Actualités indisponibles.');
+  }
+
+  // Distance sur le plan tangent local, y compris au milieu d'un tronçon.
+  function distance(lat, lon, lat2, lon2) {
+    var c = state.city, scale = Math.cos(c.lat * Math.PI / 180);
+    var x = (lon - c.lon) * scale, y = lat - c.lat;
+    if (finite(lat2) && finite(lon2)) {
+      var dx = (lon2 - lon) * scale, dy = lat2 - lat;
+      var k = Math.max(0, Math.min(1, -(x * dx + y * dy) / (dx * dx + dy * dy || 1)));
+      x += k * dx; y += k * dy;
+    }
+    return 111.195 * Math.sqrt(x * x + y * y);
+  }
+  function km(n) { return (n < 1 ? '< 1' : String(Math.round(n))) + ' km'; }
+  function renderRoads(part) {
+    mark('road', part);
+    var data = part && part.data, rows = [], now = Date.now() / 1000;
+    if (data) {
+      data.events.forEach(function (e) {
+        if (e[2] > now || (e[3] && e[3] <= now)) { return; }
+        var dist = distance(e[4], e[5], e[6], e[7]);
+        if (dist >= 30) { return; }
+        rows.push({title:e[0] + ' · ' + e[1], num:km(dist), dist:dist,
+          detail:'À environ ' + km(dist) + ' du centre de la ville. Bison Futé · réseau national non concédé.'});
+      });
+      rows.sort(function (a, b) { return a.dist - b.dist; });
+    }
+    put('roadLabel', 'Trafic' + (rows.length ? ' (' + rows.length + ')' : ' · 30 km'));
+    var unavailableNow = unavailable(part) || (data && now - data.published > 10800);
+    showRows('road', rows, !data && infoXHR ? 'Actualisation…' : (!data || unavailableNow ?
+      'Trafic indisponible. Aucun signalement récent vérifiable.' : 'Rien de signalé sur les grands axes'));
+  }
+  function age3(ms) {
+    var mins = Math.max(0, Math.floor((Date.now() - ms) / 60000));
+    if (mins < 60) { return mins + ' min'; }
+    if (mins < 1440) { return Math.floor(mins / 60) + ' h'; }
+    return Math.floor(mins / 1440) + ' j';
+  }
+  function renderPumps() {
+    var p = state.pumps, rows = [];
+    put('pumpLabel', 'Essence · ' + fuels[state.fuel]);
+    when3('pumpWhen', p && p.at, badFuel || navigator.onLine === false || !!(p && Date.now() - p.at > HOUR), !!fuelXHR);
+    if (p) {
+      p.rows.forEach(function (r) {
+        var price = r.price.toFixed(3).replace('.', ',') + ' €';
+        rows.push({title:r.town, sub:price, num:age3(r.time), detail:r.address + ' · ' + km(r.dist) + ' · ' +
+          fuels[state.fuel] + ' à ' + price + '/L · prix mis à jour il y a ' + age3(r.time)});
+      });
+    }
+    showRows('pump', rows, !p && fuelXHR ? 'Actualisation…' :
+      (!p || badFuel ? 'Prix indisponibles.' : 'Aucune station avec un prix disponible à moins de 15 km.'));
+  }
+  function fetchFuel() {
+    if (fuelXHR) { return; }
+    fuelNext = Date.now() + HALF_HOUR;
+    if (navigator.onLine === false) { badFuel = true; return; }
+    var f = state.fuel, c = state.city;
+    var price = f + '_prix', date = f + '_maj';
+    var filter = "within_distance(geom,geom'POINT(" + c.lon + ' ' + c.lat + ")',15km) AND " +
+      price + '>0 AND ' + date + ' IS NOT NULL AND ' + f + '_rupture_type IS NULL';
+    var url = fuelURL + '?select=' + encodeURIComponent('id,ville,adresse,geom,' + price + ',' + date) +
+      '&where=' + encodeURIComponent(filter) + '&order_by=' + encodeURIComponent(price + ' ASC,' + date + ' DESC') + '&limit=12';
+    fuelXHR = getJSON(url, function (doc) {
+      fuelXHR = null;
+      if (state.fuel !== f || !same(c, state.city)) { return; }
+      var rows = [], ids = [];
+      badFuel = !doc || !Array.isArray(doc.results);
+      if (!badFuel) {
+        doc.results.forEach(function (r) {
+          if (!r || !r.geom || !finite(r.geom.lat) || !finite(r.geom.lon) ||
+              !finite(r[price]) || r[price] <= 0 || !isText(r.ville) || ids.indexOf(r.id) >= 0) { return; }
+          var dist = distance(r.geom.lat, r.geom.lon), ms = Date.parse(r[date]);
+          if (dist >= 15 || !finite(ms)) { return; }
+          ids.push(r.id);
+          rows.push({town:r.ville, address:r.adresse || 'Adresse non renseignée', price:r[price], dist:dist, time:ms});
+        });
+        rows.sort(function (a, b) { return a.price - b.price || b.time - a.time; });
+        if (doc.results.length && !rows.length) { badFuel = true; }
+        else { state.pumps = {at:Date.now(), rows:rows.slice(0,3)}; save(); }
+      }
+      renderPumps();
+    });
+  }
+  function paintInfo() {
+    var info = state.info;
+    renderGames(info);
+    renderLaunch(info && info.releases);
+    renderHeadlines(info);
+    renderRoads(info && info.roads);
+  }
+  function fetchInfo() {
+    if (infoXHR) { return; }
+    infoNext = Date.now() + HALF_HOUR;
+    if (navigator.onLine === false) { badInfo = true; return; }
+    infoXHR = getJSON(infoURL + '?t=' + Math.floor(Date.now() / HALF_HOUR), function (d) {
+      infoXHR = null;
+      badInfo = !infoOK(d) || !!(state.info && state.info.checked > d.checked);
+      if (!badInfo) { state.info = d; save(); }
+      paintInfo();
+    });
+  }
+  function showExtras() {
+    if (Date.now() >= infoNext) { fetchInfo(); }
+    if (Date.now() >= fuelNext) { fetchFuel(); }
+    paintInfo();
+    renderPumps();
+    paintPin();
+  }
+  function detail3() {
+    var entry = details3[cursor3];
+    put('detailText', entry.title); put('detailExtra', entry.detail);
+    el('detailText').style.fontSize = entry.title.length > 200 ? '19px' : '24px';
+    show('browse3', details3.length > 1);
+    put('position3', (cursor3 + 1) + ' / ' + details3.length);
+  }
+  function bind3(id, n) {
+    on(id + n, function () {
+      details3 = localLists[id] || [];
+      if (n >= details3.length) { return; }
+      cursor3 = n;
+      put('detailTitle', el(id + 'Label').textContent);
+      detail3();
+      openPanel('more3');
+    });
+  }
+  ['pump','road','launch','press'].forEach(function (id) {
+    for (var n = 0; n < 3; n++) { bind3(id, n); }
+  });
+  on('prev3', function () { cursor3 = mod(cursor3 - 1, details3.length); detail3(); });
+  on('next3', function () { cursor3 = mod(cursor3 + 1, details3.length); detail3(); });
+  function paintPin() {
+    put('pinText', state.pin || 'Toucher pour écrire une note');
+    el('pinText').className = state.pin.length > 85 ? 'tight' : '';
+    put('pinWhen', finite(state.pinAt) ? stampText(state.pinAt) : '120 caractères');
+  }
+  function savePin() {
+    var text = el('noteText').value.slice(0,120).replace(/\s+/g,' ').trim();
+    if (text !== state.pin) {
+      state.pin = text; state.pinAt = Date.now(); save(); paintPin();
+    }
+  }
+  on('pinned', function () {
+    el('noteText').value = state.pin;
+    put('nChars', state.pin.length + ' / 120');
+    openPanel('noteEditor');
+    el('noteText').focus();
+  });
+  el('noteText').oninput = function () { put('nChars', el('noteText').value.length + ' / 120'); };
+  el('noteEditor').onsubmit = function (e) { e.preventDefault(); savePin(); closePanel(); };
+
+  function switchPage(n) {
+    if (active && active !== 'article' && active !== 'noteEditor' && active !== 'more3') { return; }
+    if (active === 'noteEditor') { savePin(); }
+    if (active) { closePanel(); }
+    currentPage = Math.max(1, Math.min(3, n));
+    pageTwo = currentPage === 2;
+    returnAt = currentPage > 1 ? Date.now() + 120000 : 0;
+    show('screen', currentPage === 1);
+    show('brief', pageTwo);
+    show('extras', currentPage === 3);
+    flag('first','pressed',currentPage === 1);
+    flag('second','pressed',pageTwo);
+    flag('third','pressed',currentPage === 3);
+    if (pageTwo) { forecastView(); renderNews(); }
+    if (currentPage === 3) { showExtras(); }
     arrange();
   }
-  on('first', function () { switchPage(false); });
-  on('second', function () { switchPage(true); });
+  on('first', function () { switchPage(1); });
+  on('second', function () { switchPage(2); });
+  on('third', function () { switchPage(3); });
   var touch = null;
   function beginTouch(e) {
     var finger = e.touches[0];
@@ -1185,17 +1725,17 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
     var travel = finger.clientX - start.x;
     if (Math.abs(travel) < 55 || Math.abs(travel) < Math.abs(finger.clientY - start.y) * 1.6) { return; }
     if (e.cancelable) { e.preventDefault(); }
-    if ((travel < 0) !== pageTwo) { switchPage(travel < 0); }
+    switchPage(currentPage + (travel < 0 ? 1 : -1));
   }
   function swipes(node) {
     node.addEventListener('touchstart', beginTouch, false);
     node.addEventListener('touchcancel', function () { touch = null; }, false);
     node.addEventListener('touchend', endTouch, false);
   }
-  swipes(screen); swipes(el('brief')); swipes(el('pager'));
+  swipes(screen); swipes(el('brief')); swipes(el('pager')); swipes(el('extras'));
   document.addEventListener('keydown', function (e) {
     if (!active && !e.altKey && !e.metaKey && !e.ctrlKey && (e.keyCode === 37 || e.keyCode === 39)) {
-      switchPage(e.keyCode === 39);
+      switchPage(currentPage + (e.keyCode === 39 ? 1 : -1));
     }
   });
 
@@ -1227,7 +1767,7 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
     var n = serial(now);
     put('clock', hm(now));
     put('briefClock', hm(now));
-    if (pageTwo && Date.now() >= returnAt) { switchPage(false); }
+    if (currentPage > 1 && Date.now() >= returnAt) { switchPage(1); }
     if (n !== today) {
       today = n;
       if (state.taskDay !== n) {
@@ -1254,6 +1794,7 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
     }
     if (Date.now() >= dueWeather) { refresh(); }
     if (Date.now() >= dueNews) { readNews(); }
+    if (currentPage === 3) { showExtras(); }
     if (pageTwo) { forecastView(); }
     arrange();
   }
@@ -1458,6 +1999,10 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
   window.addEventListener('offline', function () {
     failed = true;
     newsFailed = true;
+    badFuel = true; badInfo = true;
+    if (infoXHR) { infoXHR.abort(); infoXHR = null; }
+    if (fuelXHR) { fuelXHR.abort(); fuelXHR = null; }
+    if (currentPage === 3) { paintInfo(); renderPumps(); }
     if (request) { request.abort(); request = null; }
     if (newsRequest) { newsRequest.abort(); newsRequest = null; }
     paintWeather();
@@ -1466,6 +2011,7 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
   });
   window.addEventListener('online', function () {
     if (failed || !cached()) { dueWeather = 0; }
+    infoNext = 0; fuelNext = 0;
     if (newsFailed || !state.cyber) { dueNews = 0; }
     tick();
   });
@@ -1479,10 +2025,10 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
     if (!active) { opener = document.activeElement; }
     active = id;
     for (var i = 0; i < panels.length; i++) { panels[i].hidden = panels[i].id !== id; }
-    el('veil').className = id === 'cities' || id === 'editor' ? 'entry' : '';
+    el('veil').className = id === 'cities' || id === 'editor' || id === 'noteEditor' ? 'entry' : '';
     show('veil', true);
-    if (id !== 'editor' && id !== 'cities') { el(id).querySelector('button').focus(); }
-    (pageTwo ? el('brief') : screen).setAttribute('aria-hidden', 'true');
+    if (id !== 'editor' && id !== 'cities' && id !== 'noteEditor') { el(id).querySelector('button').focus(); }
+    (currentPage === 3 ? el('extras') : (pageTwo ? el('brief') : screen)).setAttribute('aria-hidden', 'true');
     show('pager', false);
   }
   function stopLookup() {
@@ -1498,6 +2044,7 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
     draft = null;
     screen.removeAttribute('aria-hidden');
     el('brief').removeAttribute('aria-hidden');
+    el('extras').removeAttribute('aria-hidden');
     show('pager', true);
     if (document.activeElement) { document.activeElement.blur(); }
     show('veil', false);
@@ -1517,7 +2064,7 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
       if (active === 'cities') { returnToPrefs(); } else { closePanel(); }
     }
     if (ev.keyCode === 9) {
-      var items = el(active).querySelectorAll('button:not([disabled]), input:not([disabled]), a');
+      var items = el(active).querySelectorAll('button:not([disabled]), input:not([disabled]), select, textarea, a');
       var first = items[0], last = items[items.length - 1];
       if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
       else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
@@ -1539,6 +2086,7 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
   }
   function preferences() {
     tick();
+    el('fuelPick').value = state.fuel;
     draft = {city:state.city, week:weekOf(today), job:isJob(today)};
     el('until').min = iso(today);
     el('until').value = iso(state.end === null ? today : state.end);
@@ -1574,6 +2122,11 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
       return;
     }
     var changed = !same(draft.city, state.city);
+    if (changed || state.fuel !== el('fuelPick').value) {
+      if (fuelXHR) { fuelXHR.abort(); fuelXHR = null; }
+      state.pumps = null; fuelNext = 0; badFuel = false;
+    }
+    state.fuel = el('fuelPick').value;
     state.city = draft.city;
     state.week = weekOf(today);
     state.job = draft.job;
@@ -1632,3 +2185,4 @@ a { display: inline-flex; align-items: center; min-height: 46px; color: #c8c2ff 
 </script>
 </body>
 </html>
+
