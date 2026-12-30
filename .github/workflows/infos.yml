@@ -1,0 +1,273 @@
+name: Quotidien - Infos
+
+# Modifier seulement universeId. Un champ vide ne déclenche aucun appel Roblox.
+# Le premier jeu ayant un ID passe automatiquement en grand.
+env:
+  ROBLOX_GAMES: >-
+    [
+      {"name":"Survive the Wrong Year", "universeId":""},
+      {"name":"From Fly To Galaxy", "universeId":"10790555541"}
+    ]
+
+on:
+  schedule:
+    - cron: '13 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quotidien-infos
+  cancel-in-progress: false
+
+jobs:
+  collecter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Actualiser les sources indépendamment
+        shell: bash
+        env:
+          RAWG_KEY: ${{ secrets.RAWG_KEY }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime as dt
+          import html
+          import json
+          import os
+          import re
+          import time
+          from email.utils import parsedate_to_datetime
+          from pathlib import Path
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+          from xml.etree import ElementTree as ET
+          from zoneinfo import ZoneInfo
+          
+          PARIS = ZoneInfo("Europe/Paris")
+          now = dt.datetime.now(PARIS)
+          today = now.date()
+          stamp = int(now.timestamp())
+          day_before = (today - dt.timedelta(days=1)).isoformat()
+          target = Path("infos.json")
+          old = json.loads(target.read_text("utf-8")) if target.exists() else {}
+          out = {"version": 1, "checked": stamp}
+          games = json.loads(os.environ["ROBLOX_GAMES"])
+          
+          def get(url, xml=False):
+              for attempt in range(2):
+                  try:
+                      request = Request(url, headers={"User-Agent": "Quotidien-dashboard/1.0"})
+                      with urlopen(request, timeout=22) as response:
+                          raw = response.read(12_000_001)
+                      if len(raw) > 12_000_000:
+                          raise ValueError()
+                      if not xml:
+                          return json.loads(raw)
+                      if b"<!DOCTYPE" in raw.upper():
+                          raise ValueError()
+                      return ET.fromstring(raw)
+                  except Exception:
+                      if not attempt:
+                          time.sleep(2)
+              # Ne jamais envoyer une URL, une clé ou une réponse brute dans le journal.
+              raise ValueError("Source indisponible") from None
+          
+          def collect(label, previous, fetch):
+              try:
+                  data = fetch()
+                  if data is None:
+                      raise ValueError()
+                  print(label + " : OK")
+                  return {"at": stamp, "data": data, "error": False}
+              except Exception:
+                  print("::warning::" + label + " indisponible. Dernière valeur conservée si disponible.")
+                  return {"at": previous.get("at"), "data": previous.get("data"), "error": True}
+          
+          def count(n):
+              if type(n) is not int or n < 0:
+                  raise ValueError()
+              return n
+          
+          def game_info(uid, previous):
+              base = "https://games.roblox.com/v1/games"
+              query = "?universeIds=" + uid
+              results = get(base + query)["data"]
+              if results == []:
+                  return {"public": False}
+              row = next(r for r in results if str(r["id"]) == uid)
+              status = get(base + "/multiget-playability-status" + query)
+              visibility = next(v for v in status if str(v["universeId"]) == uid)["playabilityStatus"]
+              # GuestProhibited concerne le visiteur anonyme, y compris pour un jeu public.
+              if "private" in visibility.lower() or visibility in (
+                      "GameUnapproved", "Unpublished", "Inactive", "GameInactive", "UnderReview"):
+                  return {"public": False}
+              votes = next(r for r in get(base + "/votes" + query)["data"] if str(r["id"]) == uid)
+              up, down = count(votes["upVotes"]), count(votes["downVotes"])
+              visits = count(row["visits"])
+              hist = (previous.get("data") or {}).get("history", {})
+              history = {today.isoformat(): visits}
+              if day_before in hist:
+                  history[day_before] = count(hist[day_before])
+              return {"public": True, "visits": visits, "online": count(row["playing"]),
+                      "favorites": count(row["favoritedCount"]),
+                      "likes": int(100 * up / (up + down) + .5) if up + down else None,
+                      "history": history, "date": today.isoformat(),
+                      "gain": visits - history[day_before] if day_before in history else None}
+          
+          out["games"] = []
+          for config in games:
+              uid = str(config["universeId"]).strip()
+              previous = next((v for v in old.get("games", []) if uid and v["id"] == uid), {})
+              if not uid:
+                  item = {"at": stamp, "data": {"public": False}, "error": False}
+              elif not re.fullmatch(r"[1-9][0-9]{0,19}", uid):
+                  item = {"at": None, "data": None, "error": True}
+              else:
+                  item = collect("Roblox " + config["name"], previous, lambda: game_info(uid, previous))
+              out["games"].append(dict(item, id=uid, name=config["name"]))
+          # Tri stable : le premier jeu configuré est en grand, même en cas de panne.
+          out["games"].sort(key=lambda g: not bool(g["id"]))
+          
+          def releases():
+              key = os.environ.get("RAWG_KEY", "").strip()
+              if not key:
+                  raise ValueError()
+              first, end = today + dt.timedelta(days=1), today + dt.timedelta(days=90)
+              q = urlencode({"key": key, "dates": f"{first},{end}", "ordering": "-added", "page_size": 40})
+              result = get("https://api.rawg.io/api/games?" + q)
+              selected, seen = [], set()
+              for r in result["results"]:
+                  title = " ".join((r.get("name") or "").split())
+                  date = r.get("released")
+                  if not title or not date or r.get("tba") or title.casefold() in seen:
+                      continue
+                  if not first <= dt.date.fromisoformat(date) <= end:
+                      continue
+                  seen.add(title.casefold())
+                  selected.append({"title": title[:180], "date": date})
+                  if len(selected) == 10:
+                      break
+              if len(selected) < 3:
+                  raise ValueError()
+              # Les trois prochaines dates parmi les 10 titres les plus ajoutés sur RAWG.
+              return sorted(selected, key=lambda a: a["date"])[:3]
+          
+          def headlines(url, tech=False):
+              rows = []
+              for node in get(url, True).findall("./channel/item"):
+                  if tech:
+                      tags = {str(c.text or "").strip().lower() for c in node.findall("category")}
+                      if not tags.intersection({"tech", "cyberguerre", "intelligence artificielle", "cybersécurité"}):
+                          continue
+                  title = " ".join(html.unescape(node.findtext("title") or "").split())
+                  try:
+                      t = parsedate_to_datetime(node.findtext("pubDate") or "").astimezone(PARIS)
+                  except (ValueError, TypeError, OverflowError):
+                      continue
+                  if title and t <= now + dt.timedelta(minutes=5):
+                      rows.append({"title": title[:360], "published": int(t.timestamp()), "date": str(t.date())})
+              if not rows:
+                  raise ValueError()
+              return sorted(rows, key=lambda a: a["published"], reverse=True)[:4]
+          
+          def epoch(text):
+              return int(dt.datetime.fromisoformat(text.replace("Z", "+00:00")).timestamp()) if text else 0
+          
+          def roads():
+              url = "https://tipi.bison-fute.gouv.fr/bison-fute-ouvert/publicationsDIR/Evenementiel-DIR/grt/RRN/content.xml"
+              doc = get(url, True)
+              for elem in doc.iter():
+                  elem.tag = elem.tag.rsplit("}", 1)[-1]
+              published = epoch(doc.findtext(".//publicationTime"))
+              if not published or published < stamp - 6 * 3600 or published > stamp + 900:
+                  raise ValueError()
+              types = {
+                  "Accident": "Accident", "MaintenanceWorks": "Travaux", "ConstructionWorks": "Chantier",
+                  "AbnormalTraffic": "Ralentissement", "VehicleObstruction": "Véhicule gênant",
+                  "GeneralObstruction": "Obstacle", "EnvironmentalObstruction": "Obstacle naturel",
+                  "RoadOrCarriagewayOrLaneManagement": "Restriction", "ReroutingManagement": "Déviation",
+                  "SpeedManagement": "Vitesse réduite", "WeatherRelatedRoadConditions": "Intempéries",
+                  "InfrastructureDamageObstruction": "Chaussée dégradée", "RoadsideServiceDisruption": "Service perturbé",
+                  "GeneralNetworkManagement": "Circulation modifiée", "PoorEnvironmentConditions": "Visibilité réduite",
+                  "AnimalPresenceObstruction": "Animaux sur la voie", "PublicEvent": "Manifestation"
+              }
+              restrictions = {"laneClosures": "Voie fermée", "roadClosed": "Route fermée",
+                  "singleAlternateLineTraffic": "Alternat", "contraflow": "Basculement",
+                  "closedPermanentlyForTheWinter": "Fermeture hivernale", "narrowLanes": "Voies réduites",
+                  "weightRestrictionInOperation": "Limitation de tonnage"}
+              records = doc.findall(".//situationRecord")
+              if not records:
+                  raise ValueError()
+              rows, seen = [], set()
+              for record in records:
+                  if record.findtext("validity/validityStatus") == "suspended":
+                      continue
+                  start = epoch(record.findtext(".//overallStartTime"))
+                  end = epoch(record.findtext(".//overallEndTime"))
+                  if end and end <= stamp:
+                      continue
+                  coords = []
+                  for point in record.findall(".//pointCoordinates"):
+                      try:
+                          lat = float(point.findtext("latitude"))
+                          lon = float(point.findtext("longitude"))
+                      except (TypeError, ValueError):
+                          continue
+                      if -90 <= lat <= 90 and -180 <= lon <= 180 and (lat or lon):
+                          coords.extend([round(lat, 5), round(lon, 5)])
+                  if not coords:
+                      continue
+                  road = ""
+                  for name in record.findall(".//name"):
+                      if name.findtext("tpegOtherPointDescriptorType") == "linkName":
+                          road = name.findtext("descriptor/values/value") or ""
+                          if road:
+                              break
+                  road = (road or record.findtext(".//roadNumber") or "").strip().upper()
+                  # Noms de routes uniquement, aucun descriptif libre, aucune commune.
+                  code = re.fullmatch(r"([ANMDT])\s*0*(\d{1,5}[A-Z]?)", road)
+                  road = "".join(code.groups()) if code else "Axe national"
+                  typ = record.attrib.get("{http://www.w3.org/2001/XMLSchema-instance}type", "").split(":")[-1]
+                  kind = restrictions.get(record.findtext("roadOrCarriagewayOrLaneManagementType"), types.get(typ, "Perturbation"))
+                  row = (road, kind, start, end, *coords[:4])
+                  if row not in seen:
+                      rows.append(row)
+                      seen.add(row)
+              if not rows:
+                  raise ValueError()
+              return {"published": published, "events": rows}
+          
+          out["releases"] = collect("RAWG", old.get("releases", {}), releases)
+          for key, url in (("france", "https://www.franceinfo.fr/france.rss"), ("tech", "https://www.numerama.com/feed/")):
+              out[key] = collect(key, old.get(key, {}), lambda: headlines(url, key == "tech"))
+          out["roads"] = collect("Bison Futé", old.get("roads", {}), roads)
+          tmp = Path("infos.json.tmp")
+          tmp.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n", "utf-8")
+          tmp.replace(target)
+          PY
+
+      - name: Publier seulement infos.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- infos.json
+          if git diff --cached --quiet -- infos.json; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualiser les infos de Quotidien" -- infos.json
+          for essai in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 4
+          done
+          exit 1
