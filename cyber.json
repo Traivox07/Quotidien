@@ -6,14 +6,14 @@
       "date": "2026-12-24"
     },
     {
-      "title": "Multiples vulnérabilités dans les produits Systancia",
+      "title": "Vulnérabilité dans Apache Perl",
       "type": "avis",
       "date": "2026-12-30"
     },
     {
-      "title": "Multiples vulnérabilités dans easypanel",
+      "title": "Multiples vulnérabilités dans Meteor",
       "type": "avis",
-      "date": "2026-12-28"
+      "date": "2026-12-30"
     }
   ]
 }
